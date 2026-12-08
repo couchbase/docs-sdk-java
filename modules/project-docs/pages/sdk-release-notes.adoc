@@ -54,6 +54,65 @@ echo metrics-micrometer ; grep '<version>' $src/metrics-micrometer/pom.xml | hea
 
 
 
+[[v3.13.2]]
+=== Version 3.13.2 (08 December 2026)
+
+https://packages.couchbase.com/clients/java/3.13.2/Couchbase-Java-Client-3.13.2.zip[Download] |
+https://docs.couchbase.com/sdk-api/couchbase-java-client-3.13.2/index.html[API Reference] |
+https://docs.couchbase.com/sdk-api/couchbase-core-io-3.13.2/[Core API Reference]
+
+The supported and tested dependencies for this release are:
+
+* io.projectreactor:**reactor-core:3.6.9**
+* org.reactivestreams:**reactive-streams:1.0.4**
+
+Optional artifacts on top of this SDK version are tested for the following compatibilities:
+
+.Optional Artifact Version Compatibility
+[options="header"]
+|=======================
+| Artifact                  | Built Against              | API Stability
+| `tracing-opentelemetry`   | OpenTelemetry 1.57.0       | Committed
+| `tracing-opentracing`     | OpenTracing 0.33.0         | Committed
+| `metrics-opentelemetry`   | OpenTelemetry 1.57.0       | Volatile
+| `metrics-micrometer`      | Micrometer 1.12.9          | Volatile
+|=======================
+
+==== Improvements
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1823[JVMCBC-1823]:
+Added an experimental `concurrency` scan option that sets the maximum number of partitions a KV range scan or sampling scan scans at the same time.
+The default is 1, which keeps the previous behavior.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1832[JVMCBC-1832]:
+Upgraded Netty to 4.2.22.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1833[JVMCBC-1833]:
+Upgraded Jackson to 2.21.9.
+
+==== Bug Fixes
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1835[JVMCBC-1835]:
+Fixed an issue where the binary operations `append`, `prepend`, `increment`, and `decrement` were missing from the operations metric and never ended their tracing spans.
+Also, failed management operations and `CouchbaseHttpClient` requests are no longer recorded as successes in metrics and traces.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1797[JVMCBC-1797]:
+Fixed an issue where a prepared statement query (`adhoc=false`) never ended its top-level “query” span.
+Previously, only the child spans (“prepare” and “execute”) were ended.
+Tracers that wait for the parent span to end, such as OpenTelemetry exporters and the threshold logging tracer, now report non-adhoc queries correctly.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1819[JVMCBC-1819]:
+Fixed an issue where the default `LoggingMeter` reported inflated operation counts and phantom latencies after JVM pauses, such as garbage collection.
+The SDK also no longer runs background pause-detector threads, and no longer depends on LatencyUtils.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1820[JVMCBC-1820]:
+Fixed an issue where the SDK could leave a connection to the server open and unused if the connection was established just after the connect timeout expired.
+
+* https://jira.issues.couchbase.com/browse/JVMCBC-1821[JVMCBC-1821]:
+Fixed an issue where a connect attempt that timed out could also cause Reactor to log an ERROR, "Operator called default onErrorDropped", with a `ConnectTimeoutException`.
+The SDK already reports the failed attempt with an `EndpointConnectionFailedEvent`, and now logs this duplicate failure at DEBUG level.
+
+
 [[v3.13.1]]
 === Version 3.13.1 (10 November 2026)
 
