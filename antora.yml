@@ -9,6 +9,7 @@ asciidoc:
     page-nav-header-levels: 2
     server_version: '8.0.3'
     sdk_current_version: '3.13.2'
+    opentelemetry_version: '1.57.0'
     sdk_dot_minor: '3.13'
     sdk_dot_major: '3.x'
     version-server: '8.0'
