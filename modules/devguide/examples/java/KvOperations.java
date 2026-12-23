@@ -123,6 +123,18 @@ public class KvOperations {
     }
 
     {
+      System.out.println("\nExample: [get-or-null]");
+      // tag::get-or-null[]
+      GetResult result = collection.getOrNull("document-key");
+      if (result == null) {
+        System.out.println("Document not found!");
+      } else {
+        System.out.println(result.contentAsObject());
+      }
+      // end::get-or-null[]
+    }
+
+    {
       System.out.println("\nExample: [replace]");
       // tag::replace[]
       collection.upsert("my-document", JsonObject.create().put("initial", true));

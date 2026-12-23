@@ -105,6 +105,26 @@ Once we have a `GetResult`, we can use `contentAsObject()` to turn the content b
 or use the more generic `contentAs(T.class)` equivalent to turn it back into other entity structures. 
 In fact, the `contentAsObject()` method is just a convenience method for `contentAs(JsonObject.class)`.
 
+[#get-or-null]
+=== Retrieving documents that might not exist
+
+If your application often looks up documents that do not exist, for example when it uses Couchbase as a cache, use `getOrNull()`.
+It returns `null` when the document does not exist, where `get()` throws a `DocumentNotFoundException`.
+This avoids the overhead of creating an exception for each miss.
+
+[source,java]
+----
+include::devguide:example$java/KvOperations.java[tag=get-or-null,indent=0]
+----
+
+`getOrNull()` takes the same options as `get()`, and throws the same exceptions for all other failures.
+If you use OpenTelemetry, a missing document does not add an exception to the span.
+
+In the asynchronous API, the `CompletableFuture` completes with `null`.
+In the reactive API, the `Mono` completes empty, so you can handle a missing document with `switchIfEmpty()`.
+
+`getOrNull()` is available from Java SDK 3.12.0.
+
 === Replace
 
 A very common sequence of operations is to `get` a document, modify its contents, and `replace` it.
