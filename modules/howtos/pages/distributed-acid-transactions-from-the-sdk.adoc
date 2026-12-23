@@ -400,6 +400,16 @@ or alternatively use this {lambda} syntax, which leads to the `ClusterEnvironmen
 include::devguide:example$java/TransactionsExample.java[tag=config-easy,indent=0]
 ----
 
+You can also configure a single transaction, by passing `TransactionOptions` to `run`.
+These options override the global configuration for that transaction:
+
+[source,java]
+----
+include::devguide:example$java/TransactionsExample.java[tag=config-per-transaction,indent=0]
+----
+
+You can also set the timeout, metadata collection, and parent span for a single transaction.
+
 include::{version-common}@sdk:shared:partial$acid-transactions.adoc[tag=config]
 
 

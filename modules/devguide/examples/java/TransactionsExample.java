@@ -111,6 +111,14 @@ public class TransactionsExample {
         // end::config-easy[]
     }
 
+    static void configPerTransaction() {
+        // tag::config-per-transaction[]
+        cluster.transactions().run((ctx) -> {
+            // Your transaction logic
+        }, transactionOptions().durabilityLevel(DurabilityLevel.PERSIST_TO_MAJORITY));
+        // end::config-per-transaction[]
+    }
+
     static void createSimple() {
         JsonObject doc1Content = JsonObject.create();
         JsonObject doc2Content = JsonObject.create();
