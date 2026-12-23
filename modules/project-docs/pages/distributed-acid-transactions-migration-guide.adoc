@@ -100,7 +100,7 @@ include::devguide:example$java/TransactionsMigration.java[tag=config-cleanup,ind
 
 `ctx.rollback()` has been removed, as it too is redundant: the application can throw any exception from the lambda to trigger a rollback.
 
-`ctx.getOptional()` has been replaced with `ctx.get()` throwing a `DocumentExistsException`.
+`ctx.getOptional()` has been replaced with `ctx.get()` throwing a `DocumentNotFoundException`.
 This may be caught, allowing the transaction to continue.
 
 == Package changes
