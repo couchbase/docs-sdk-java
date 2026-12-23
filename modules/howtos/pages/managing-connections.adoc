@@ -81,10 +81,12 @@ WARNING: When creating a `Cluster` using a custom `ClusterEnvironment`, *_connec
 == Connection Lifecycle
 
 Most of the high-level classes in the Java SDK are designed to be safe for concurrent use by multiple threads.
-You will get the best performance if you share and reuse instances of `ClusterEnvironment`, `Cluster`, `Bucket`, `Scope`, and `Collection`, all of which are thread-safe.
+You will get the best performance if you share and reuse instances of `ClusterEnvironment` and `Cluster`, which are thread-safe.
 
 We recommend creating a single `Cluster` instance when your application starts up, and sharing this instance throughout your application.
-If you know at startup time which buckets, scopes, and CollectionsExample your application will use, we recommend obtaining them from the `Cluster` at startup time and sharing those instances throughout your application as well.
+You do not need to cache `Bucket`, `Scope`, or `Collection` objects, because the SDK caches them.
+These objects are also thread-safe.
+If you know which buckets your application uses, call `bucket()` for each one at startup, so that the SDK starts connecting to them before the first request.
 
 Before your application stops, gracefully shut down the client by calling the `disconnect()` method of each `Cluster` you created.
 If you created any `ClusterEnvironment` instances, call their `shutdown()` method after disconnecting the associated clusters.
