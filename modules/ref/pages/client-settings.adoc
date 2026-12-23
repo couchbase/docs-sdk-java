@@ -745,7 +745,7 @@ The transcoder configured here is just the default; it can be overridden on a pe
 | Connection String      | N/A
 | System Property        | N/A
 | Builder                | `env.requestTracer(RequestTracer)`
-| Default Value          | `ThresholdRequestTracer`
+| Default Value          | `ThresholdLoggingTracer`
 |===
 
 The default tracer logs the slowest requests per service.
