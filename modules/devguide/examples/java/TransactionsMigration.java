@@ -24,8 +24,6 @@ import com.couchbase.client.java.Collection;
 import com.couchbase.client.java.Scope;
 import com.couchbase.client.java.query.QueryResult;
 import com.couchbase.client.java.transactions.TransactionKeyspace;
-import com.couchbase.client.java.transactions.config.TransactionsCleanupConfig;
-import com.couchbase.client.java.transactions.config.TransactionsConfig;
 import com.couchbase.client.java.transactions.error.TransactionCommitAmbiguousException;
 import com.couchbase.client.java.transactions.error.TransactionFailedException;
 
@@ -68,7 +66,7 @@ public class TransactionsMigration {
         var keyspace = TransactionKeyspace.create("bucketName", "scopeName", "collectionName");
 
         var cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig
+                .environment(env -> env.transactionsConfig(transactions -> transactions
                         .durabilityLevel(DurabilityLevel.PERSIST_TO_MAJORITY)
                         .metadataCollection(keyspace))));
         // end::config[]
@@ -92,8 +90,8 @@ public class TransactionsMigration {
     static void configCleanup() {
         // tag::config-cleanup[]
         var cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig
-                                .cleanupConfig(TransactionsCleanupConfig
+                .environment(env -> env.transactionsConfig(transactions -> transactions
+                                .cleanupConfig(cleanup -> cleanup
                                         .cleanupClientAttempts(true)
                                         .cleanupLostAttempts(true)
                                         .cleanupWindow(Duration.ofSeconds(30))))));

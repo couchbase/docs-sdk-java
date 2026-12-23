@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import com.couchbase.client.core.env.CompressionConfig;
 import com.couchbase.client.java.Bucket;
 import com.couchbase.client.java.Cluster;
 import com.couchbase.client.java.ClusterOptions;
@@ -41,7 +40,7 @@ public class CompressionExample {
     ClusterEnvironment env = ClusterEnvironment
         .builder()
         // start compressing at 1024 bytes
-        .compressionConfig(CompressionConfig.minSize(1024))
+        .compressionConfig(compression -> compression.minSize(1024))
         .build();
     // end::compression_1[]
   }

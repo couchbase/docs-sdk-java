@@ -33,9 +33,6 @@ import com.couchbase.client.java.query.QueryOptions;
 import com.couchbase.client.java.query.QueryProfile;
 import com.couchbase.client.java.query.QueryScanConsistency;
 import com.couchbase.client.java.transactions.*;
-import com.couchbase.client.java.transactions.config.TransactionsCleanupConfig;
-import com.couchbase.client.java.transactions.config.TransactionsConfig;
-import com.couchbase.client.java.transactions.config.TransactionsQueryConfig;
 import com.couchbase.client.java.transactions.error.TransactionCommitAmbiguousException;
 import com.couchbase.client.java.transactions.error.TransactionFailedException;
 import com.couchbase.client.tracing.opentelemetry.OpenTelemetryRequestSpan;
@@ -77,9 +74,10 @@ public class TransactionsExample {
     static void config() {
         // tag::config[]
         ClusterEnvironment env = ClusterEnvironment.builder()
-                .transactionsConfig(TransactionsConfig.durabilityLevel(DurabilityLevel.PERSIST_TO_MAJORITY)
-                        .cleanupConfig(TransactionsCleanupConfig.cleanupWindow(Duration.ofSeconds(30)))
-                        .queryConfig(TransactionsQueryConfig.scanConsistency(QueryScanConsistency.NOT_BOUNDED)))
+                .transactionsConfig(transactions -> transactions
+                        .durabilityLevel(DurabilityLevel.PERSIST_TO_MAJORITY)
+                        .cleanupConfig(cleanup -> cleanup.cleanupWindow(Duration.ofSeconds(30)))
+                        .queryConfig(query -> query.scanConsistency(QueryScanConsistency.NOT_BOUNDED)))
                 .build();
 
         Cluster cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
@@ -97,11 +95,11 @@ public class TransactionsExample {
     static void configEasy() {
         // tag::config-easy[]
         Cluster cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig
+                .environment(env -> env.transactionsConfig(transactions -> transactions
                         .durabilityLevel(DurabilityLevel.PERSIST_TO_MAJORITY)
-                        .cleanupConfig(TransactionsCleanupConfig
+                        .cleanupConfig(cleanup -> cleanup
                                 .cleanupWindow(Duration.ofSeconds(30)))
-                        .queryConfig(TransactionsQueryConfig
+                        .queryConfig(query -> query
                                 .scanConsistency(QueryScanConsistency.NOT_BOUNDED)))));
         // Use the cluster
         // ...
@@ -468,7 +466,7 @@ public class TransactionsExample {
     static void configExpiration() {
         // tag::config-expiration[]
         var cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig.timeout(Duration.ofSeconds(120)))));
+                .environment(env -> env.transactionsConfig(transactions -> transactions.timeout(Duration.ofSeconds(120)))));
         // end::config-expiration[]
     }
 
@@ -485,7 +483,7 @@ public class TransactionsExample {
 
         // tag::config-cleanup[]
         var cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig.cleanupConfig(TransactionsCleanupConfig
+                .environment(env -> env.transactionsConfig(transactions -> transactions.cleanupConfig(cleanup -> cleanup
                         .cleanupClientAttempts(true)
                         .cleanupLostAttempts(true)
                         .cleanupWindow(Duration.ofSeconds(120))
@@ -701,7 +699,7 @@ public class TransactionsExample {
         var keyspace = TransactionKeyspace.create("bucketName", "scopeName", "collectionName");
 
         var cluster = Cluster.connect("localhost", ClusterOptions.clusterOptions("username", "password")
-                .environment(env -> env.transactionsConfig(TransactionsConfig.metadataCollection(keyspace))));
+                .environment(env -> env.transactionsConfig(transactions -> transactions.metadataCollection(keyspace))));
         // end::custom-metadata[]
     }
 

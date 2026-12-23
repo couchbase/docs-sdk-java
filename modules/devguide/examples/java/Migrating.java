@@ -30,9 +30,7 @@ import java.util.Map;
 import javax.net.ssl.KeyManagerFactory;
 
 import com.couchbase.client.core.env.CertificateAuthenticator;
-import com.couchbase.client.core.env.IoConfig;
 import com.couchbase.client.core.env.PasswordAuthenticator;
-import com.couchbase.client.core.env.TimeoutConfig;
 import com.couchbase.client.core.error.InvalidArgumentException;
 import com.couchbase.client.java.Bucket;
 import com.couchbase.client.java.Cluster;
@@ -67,7 +65,7 @@ public class Migrating {
       // tag::timeoutbuilder[]
       // SDK 3 equivalent
       ClusterEnvironment env = ClusterEnvironment.builder()
-          .timeoutConfig(TimeoutConfig.kvTimeout(Duration.ofSeconds(5))).build();
+          .timeoutConfig(timeout -> timeout.kvTimeout(Duration.ofSeconds(5))).build();
       // end::timeoutbuilder[]
     }
 
@@ -91,7 +89,7 @@ public class Migrating {
       Cluster.connect("127.0.0.1", "Administrator", "password");
 
       // This is equivalent to
-      ClusterEnvironment env = ClusterEnvironment.builder().ioConfig(IoConfig.maxHttpConnections(23)).build();
+      ClusterEnvironment env = ClusterEnvironment.builder().ioConfig(io -> io.maxHttpConnections(23)).build();
       // end::sysprops[]
     }
 
@@ -101,7 +99,7 @@ public class Migrating {
       Cluster.connect("127.0.0.1?io.maxHttpConnections=23", "Administrator", "password");
 
       // This is equivalent to
-      ClusterEnvironment env = ClusterEnvironment.builder().ioConfig(IoConfig.maxHttpConnections(23)).build();
+      ClusterEnvironment env = ClusterEnvironment.builder().ioConfig(io -> io.maxHttpConnections(23)).build();
       // end::connstr[]
     }
 
