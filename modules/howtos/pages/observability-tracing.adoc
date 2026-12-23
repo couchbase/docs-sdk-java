@@ -34,6 +34,24 @@ var cluster = Cluster.connect(
 
 In this case the emit interval is one minute and Key/Value requests will only be considered if their latency is greater or equal than two seconds.
 
+The following table lists the tracer settings and their default values:
+
+.ThresholdLoggingTracerConfig Properties
+[options="header"]
+|====
+| Property | Default | Description
+| `enabled` | `true` | Whether the tracer is enabled.
+| `emitInterval` | 10 seconds | How often the report is logged.
+| `sampleSize` | 10 | The maximum number of operations to report for each service.
+| `queueLength` | 1024 | The maximum number of slow operations waiting to be added to the report.
+| `kvThreshold` | 500 milliseconds | A key-value operation that takes this long or longer is reported.
+| `queryThreshold` | 1 second | A query operation that takes this long or longer is reported.
+| `searchThreshold` | 1 second | A search operation that takes this long or longer is reported.
+| `analyticsThreshold` | 1 second | An analytics operation that takes this long or longer is reported.
+| `viewThreshold` | 1 second | A view operation that takes this long or longer is reported.
+| `transactionsThreshold` | 5 seconds | A transaction that takes this long or longer is reported.
+|====
+
 // Don't think we'll need to call this out explicitly, but it's here if we need to uncomment it:
 //
 // TIP:
