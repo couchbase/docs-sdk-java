@@ -36,6 +36,19 @@ public class SimpleVectorQuery {
     })
     );
 
+    {
+      try {
+        // tag::rabitq-index[]
+        cluster.query(
+            "CREATE VECTOR INDEX `color_desc_rabitq` " +
+            "ON `vector-sample`.`color`.`rgb`(`embedding_vector_dot` VECTOR) " +
+            "WITH { \"dimension\": 1536, \"similarity\": \"L2\", \"description\": \"IVF,RaBitQ\" }");
+        // end::rabitq-index[]
+      } catch (CouchbaseException ex) {
+        ex.printStackTrace();
+      }
+    }
+
     { 
       try {
         // tag::hyperscale[]
