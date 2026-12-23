@@ -16,6 +16,7 @@
 
 import com.couchbase.client.core.env.Authenticator;
 import com.couchbase.client.core.env.CertificateAuthenticator;
+import com.couchbase.client.core.env.JwtAuthenticator;
 import com.couchbase.client.core.env.PasswordAuthenticator;
 import com.couchbase.client.core.error.InvalidArgumentException;
 import com.couchbase.client.java.Cluster;
@@ -82,6 +83,32 @@ public class Auth {
         // example purposes only.
       }
     }
+
+    {
+      try {
+        // tag::jwt-connect[]
+        // Replace getToken() with code that gets a token from your identity provider.
+        String token = getToken();
+
+        Cluster cluster = Cluster.connect(
+            "couchbases://your-ip",
+            clusterOptions(JwtAuthenticator.create(token))
+        );
+        // end::jwt-connect[]
+
+        // tag::jwt-refresh[]
+        String newToken = getToken();
+        cluster.authenticator(JwtAuthenticator.create(newToken));
+        // end::jwt-refresh[]
+      } catch (IllegalArgumentException e) {
+        // The code requires a valid token, catching the exception for
+        // example purposes only.
+      }
+    }
+  }
+
+  private static String getToken() {
+    return "your-jwt";
   }
 
   private static KeyStore loadKeyStore() {

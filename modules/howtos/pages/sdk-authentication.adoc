@@ -68,6 +68,21 @@ If you prefer not to load your own `KeyStore` object, you can create a `Certific
 For maximum flexibility, you can even provide your own `KeyManagerFactory`.
 Please see the https://docs.couchbase.com/sdk-api/couchbase-core-io/com/couchbase/client/core/env/CertificateAuthenticator.html[API documentation] for the `CertificateAuthenticator` for more details.
 
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-auth]
+
+[source,java]
+----
+include::devguide:example$java/Auth.java[tag=jwt-connect,indent=0]
+----
+
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-refresh]
+
+[source,java]
+----
+include::devguide:example$java/Auth.java[tag=jwt-refresh,indent=0]
+----
+
+
 include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=ldap]
 
 [source,java]
