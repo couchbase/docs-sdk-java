@@ -48,9 +48,10 @@ public class ProvisioningResourcesBuckets {
 			}
 			// end::createBucket[]
 
-			// Wait until bucket is created before trying to flush it
+			// tag::waitForBucket[]
 			Bucket bucket = cluster.bucket("hello");
 			bucket.waitUntilReady(Duration.ofSeconds(10));
+			// end::waitForBucket[]
 		}
 
 		{
