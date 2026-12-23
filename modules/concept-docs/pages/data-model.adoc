@@ -15,7 +15,8 @@ Data structures in Couchbase are similar in concept to data structures in the Ja
 * *Map* is like Java `Map<String, Object>` and is a key-value structure, where a value is accessed by using a key string.
 * *List* is like a Java `List<Object>` and is a sequential data structure.
 Values can be placed in the beginning or end of a list, and can be accessed using numeric indexes.
-* *Queue* is a wrapper over a _list_ which offers FIFO (first-in-first-out) semantics, allowing it to be used as a lightweight job queue.
+* *Queue* is a thin wrapper over xref:concept-docs:subdocument-operations.adoc[sub-document operations] on a _list_, with FIFO (first-in-first-out) semantics.
+It accepts duplicate elements.
 * *Set* is a wrapper over a _list_ which ensures each value in the list is unique.
 
 In fact, the Java SDK provides implementations of the `Map`, `List`, `Set`, and `Queue` interfaces which are described in the <<jcf>> section.
