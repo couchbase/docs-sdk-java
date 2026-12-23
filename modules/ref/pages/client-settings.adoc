@@ -219,9 +219,9 @@ See the xref:howtos:managing-connections.adoc#using-dns-srv-records[Connection M
 
 [%autowidth]
 |===
-| Connection String      | `io.mutationTokensEnabled`
-| System Property        | `com.couchbase.env.io.mutationTokensEnabled`
-| Builder                | `env.ioConfig(it \-> it.mutationTokensEnabled(boolean))`
+| Connection String      | `io.enableMutationTokens`
+| System Property        | `com.couchbase.env.io.enableMutationTokens`
+| Builder                | `env.ioConfig(it \-> it.enableMutationTokens(boolean))`
 | Default Value          | `true`
 |===
 
