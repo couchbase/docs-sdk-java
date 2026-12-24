@@ -82,6 +82,7 @@ You can combine them with `conjuncts` and `disjuncts` respectively.
 | `matchNone()` | Matches no documents in the index.
 | `geoBoundingBox(double topLeftLon, double topLeftLat, double bottomRightLon, double bottomRightLat)` | Searches inside the given bounding box coordinates.
 | `geoDistance(double locationLon, double locationLat, String distance)` | Searches inside the distance from the given location coordinate.
+| `geoPolygon(List<Coordinate> coordinates)` | Searches inside the polygon formed by the given location coordinates.
 |====
 
 == The Search Result
