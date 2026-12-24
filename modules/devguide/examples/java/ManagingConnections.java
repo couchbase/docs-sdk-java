@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import com.couchbase.client.core.env.SecurityConfig;
 import com.couchbase.client.java.*;
 import com.couchbase.client.java.codec.JsonSerializer;
 import com.couchbase.client.java.env.ClusterEnvironment;
