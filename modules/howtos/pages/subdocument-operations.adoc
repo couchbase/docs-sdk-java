@@ -422,6 +422,23 @@ DJSON documents with more than 32 nested layers cannot be parsed, atttempting to
 
 include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
 
+To work with an XATTR, set `.xattr()` on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,java]
+----
+include::devguide:example$java/SubDocument.java[tag=xattr-write,indent=0]
+----
+
+To read the XATTR, set `.xattr()` on the lookup:
+
+.Read an XATTR
+[source,java]
+----
+include::devguide:example$java/SubDocument.java[tag=xattr-read,indent=0]
+----
+
 
 [source,java]
 .Full Document Example
