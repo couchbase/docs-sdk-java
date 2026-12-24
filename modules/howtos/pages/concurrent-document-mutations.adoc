@@ -33,5 +33,7 @@ include::devguide:example$java/Cas.java[tag=locking,indent=0]
 
 The handler will unlock the item either via an explicit unlock operation ([.api]`unlock`) or implicitly via modifying the item with the correct CAS.
 
-If the item has already been locked, the server will respond with CasMismatch which means that the operation could not be executed temporarily, but may succeed later on.
+If the item is already locked, the SDK retries a _get-and-lock_, or a mutation without the correct CAS, until the lock is released or the operation times out.
+If it times out, the SDK throws a `TimeoutException`.
+An _unlock_ with the wrong CAS fails immediately with a `CasMismatchException`.
 
