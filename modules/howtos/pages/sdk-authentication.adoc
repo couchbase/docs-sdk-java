@@ -58,13 +58,22 @@ This example assumes the cluster's root certificate is available in a file calle
 
 TIP: To trust multiple root certificates, put them all in the same `ca-certs.pem` file.
 
+The example uses the following imports:
+
+[source,java]
+----
+include::devguide:example$java/Auth.java[tag=certauth-imports]
+----
+
+This code connects to the cluster with the client certificate:
+
 [source,java]
 ----
 include::devguide:example$java/Auth.java[tag=certauth,indent=0]
 ----
 
 `CertificateAuthenticator` has several static factory methods.
-If you prefer not to load your own `KeyStore` object, you can create a `CertificateAuthenticator` from a `Path` to a key store file, or from an in-memory certificate & key.
+If you load the key store yourself, you can create a `CertificateAuthenticator` from a `KeyStore` object, or from an in-memory certificate & key.
 For maximum flexibility, you can even provide your own `KeyManagerFactory`.
 Please see the https://docs.couchbase.com/sdk-api/couchbase-core-io/com/couchbase/client/core/env/CertificateAuthenticator.html[API documentation] for the `CertificateAuthenticator` for more details.
 
