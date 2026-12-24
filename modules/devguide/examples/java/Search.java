@@ -26,9 +26,11 @@ import com.couchbase.client.java.search.HighlightStyle;
 import com.couchbase.client.java.search.SearchQuery;
 import com.couchbase.client.java.search.SearchRequest;
 import com.couchbase.client.java.search.facet.SearchFacet;
+import com.couchbase.client.java.search.queries.MatchOperator;
 import com.couchbase.client.java.search.result.ReactiveSearchResult;
 import com.couchbase.client.java.search.result.SearchResult;
 import com.couchbase.client.java.search.result.SearchRow;
+import com.couchbase.client.java.search.result.SearchRowLocation;
 import com.couchbase.client.java.search.sort.SearchSort;
 import com.couchbase.client.java.search.vector.VectorQuery;
 import com.couchbase.client.java.search.vector.VectorSearch;
@@ -106,6 +108,29 @@ public class Search {
       SearchResult result = cluster.searchQuery("travel-sample-index", SearchQuery.queryString("swanky"),
           searchOptions().highlight(HighlightStyle.HTML, "description", "type"));
       // end::highlight[]
+    }
+
+    {
+      // tag::match-operator[]
+      SearchResult result = cluster.searchQuery("travel-sample-index",
+          SearchQuery.match("swanky hotel").operator(MatchOperator.AND));
+      // end::match-operator[]
+    }
+
+    {
+      // tag::locations[]
+      SearchResult result = cluster.searchQuery("travel-sample-index", SearchQuery.match("swanky"),
+          searchOptions().includeLocations(true));
+
+      for (SearchRow row : result.rows()) {
+        row.locations().ifPresent(locations -> {
+          for (SearchRowLocation location : locations.getAll()) {
+            System.out.println(row.id() + ": " + location.term() + " in " + location.field()
+                + ", start " + location.start() + ", end " + location.end());
+          }
+        });
+      }
+      // end::locations[]
     }
 
     {
