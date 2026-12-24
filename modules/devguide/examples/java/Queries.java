@@ -27,6 +27,7 @@ import com.couchbase.client.java.query.QueryScanConsistency;
 import com.couchbase.client.java.query.ReactiveQueryResult;
 import reactor.core.publisher.Mono;
 
+import java.time.Duration;
 import java.util.UUID;
 
 import static com.couchbase.client.java.query.QueryOptions.queryOptions;
@@ -99,6 +100,15 @@ public class Queries {
           "select count(*) from `travel-sample`.inventory.airline where country = 'France'",
           queryOptions().readonly(true));
       // end::readonly[]
+    }
+
+    {
+      System.out.println("\nExample: [timeout]");
+      // tag::timeout[]
+      QueryResult result = cluster.query(
+          "select count(*) from `travel-sample`.inventory.airline where country = 'France'",
+          queryOptions().timeout(Duration.ofSeconds(10)));
+      // end::timeout[]
     }
 
     {
