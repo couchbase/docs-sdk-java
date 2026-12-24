@@ -19,7 +19,9 @@ import com.couchbase.client.java.codec.JsonSerializer;
 import com.couchbase.client.java.env.ClusterEnvironment;
 
 import java.nio.file.Paths;
+import java.security.cert.X509Certificate;
 import java.time.Duration;
+import java.util.List;
 
 public class ManagingConnections {
 
@@ -185,6 +187,21 @@ public class ManagingConnections {
               })
       );
       // end::tls[]
+    }
+
+    {
+      String caPem = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----";
+
+      // tag::tls-string[]
+      List<X509Certificate> caCertificates = SecurityConfig.decodeCertificates(List.of(caPem));
+
+      Cluster cluster = Cluster.connect(
+          "couchbases://<your-endpoint-or-ip-address>",
+          ClusterOptions.clusterOptions("username", "password")
+              .environment(env -> env
+                  .securityConfig(security -> security.trustCertificates(caCertificates)))
+      );
+      // end::tls-string[]
     }
 
     {

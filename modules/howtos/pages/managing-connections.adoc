@@ -216,6 +216,14 @@ The next step is to enable encryption and pass it the path to the certificate fi
 include::devguide:example$java/ManagingConnections.java[tag=tls,indent=0]
 ----
 
+If you have the CA certificate as a string instead of a file, decode it and pass the result to `trustCertificates`.
+In this sample, `caPem` is a string that holds the certificate text, including the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+
+[source,java]
+----
+include::devguide:example$java/ManagingConnections.java[tag=tls-string,indent=0]
+----
+
 If you want to verify it's actually working, you can use a tool like [.cmd]`tcpdump`.
 For example, an unencrypted upsert request looks like this (using `sudo tcpdump -i lo0 -A -s 0 port 11210`):
 
