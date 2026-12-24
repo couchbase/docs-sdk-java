@@ -235,6 +235,33 @@ E.....@.@.............+....Z.'yZ..#........
 ====
 
 
+[#hostname-validation]
+=== Hostname Validation
+
+When you connect with TLS, the SDK checks that the address it connects to matches an address in the server's certificate.
+If the address does not match, the SDK refuses to connect.
+
+During development, use `127.0.0.1` in the connection string instead of `localhost` when you connect to a local single-node cluster.
+
+If you must turn off this check, set the xref:ref:client-settings.adoc#security.enableHostnameVerification[`security.enableHostnameVerification`] client setting to `false`:
+
+[source,java]
+----
+Cluster cluster = Cluster.connect(
+  "couchbases://<your-endpoint-or-ip-address>",
+  ClusterOptions.clusterOptions("username", "password")
+    .environment(env -> env
+      .securityConfig(sec -> sec.enableHostnameVerification(false))));
+----
+
+[WARNING]
+====
+With hostname validation off, the SDK accepts a trusted certificate that was issued for a different host, so it does not detect some attacks.
+Turn it off only if you understand the risk.
+It's almost always better to fix the cause, such as the address in the connection string or the names in the certificate.
+====
+
+
 === Choosing your Cipher Suite
 
 If your organization's security policy requires using specific TLS cipher suites,
