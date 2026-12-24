@@ -79,6 +79,14 @@ The following example creates a "hello" bucket:
 include::devguide:example$java/ProvisioningResourcesBuckets.java[tag=createBucket,indent=0]
 ----
 
+The server creates the bucket in the background.
+Before you use the new bucket, wait until it is ready:
+
+[source,java]
+----
+include::devguide:example$java/ProvisioningResourcesBuckets.java[tag=waitForBucket,indent=0]
+----
+
 We can now get this bucket and update it to enable Flush:
 
 [source,java]
