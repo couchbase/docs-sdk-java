@@ -165,6 +165,8 @@ The `CouchbaseException` extends the `RuntimeException`, so no checked exception
 With the SDK retrying all transparently retryable exceptions already (unless you tune the `RetryStrategy`), 
 you are only left with terminal exceptions that are not retryable at all or where the SDK does not have enough context to decide on its own.
 
+For a list of errors and their causes, see xref:ref:error-codes.adoc[].
+
 === Handling Exceptions in the blocking API
 
 Let's consider one of the simpler examples - loading a document via Key/Value - to illustrate different `try/catch` strategies.
