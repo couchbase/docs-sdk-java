@@ -72,7 +72,7 @@ nodeA.example.com,nodeB.example.com
 127.0.0.1?io.networkResolution=external&timeout.kvTimeout=10s
 ----
 
-The full list of recognized parameters is documented in the client settings reference.
+The full list of recognized parameters is documented in the xref:ref:client-settings.adoc[client settings reference].
 Any client setting with a system property name may also be specified as a connection string parameter (without the `com.couchbase.env.` prefix).
 
 WARNING: When creating a `Cluster` using a custom `ClusterEnvironment`, *_connection string parameters are ignored_*, since client settings are frozen when the cluster environment is built.
