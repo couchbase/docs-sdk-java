@@ -369,7 +369,8 @@ Circuit breakers are a tool for preventing cascading failures.
 When a circuit is closed, requests are sent to the server as normal.
 If too many requests fail within a certain time window, the breaker opens the circuit, preventing requests from going through.
 
-When a circuit is open, any requests to the service immediately fail without the client even talking to the server.
+When a circuit is open, the client does not send requests to the server.
+The default retry strategy retries them until the circuit closes or they time out.
 After a "sleep delay" elapses, the next request is allowed to go through the to the server.
 This trial request is called a "canary."
 
@@ -394,6 +395,19 @@ com.couchbase.env.io.kvCircuitBreaker.rollingWindow=2m
 ----
 
 For the other services, replace `kv` with `query`, `view`, `search`, `analytics`, or `manager`.
+
+With these settings, the Key/Value circuit breakers work as follows:
+
+* Each connection to a node has its own circuit breaker, which counts the operations that complete in a 2-minute window (`rollingWindow`).
+The first operation to complete after a window ends starts a new window, with the counts back at zero.
+* Each time an operation times out, the SDK checks the counts.
+If at least 45 operations (`volumeThreshold`) have completed in the window, and at least 25% of them (`errorThresholdPercentage`) timed out, the circuit opens.
+Other errors, such as a missing document, do not count as failures.
+* While the circuit is open, the SDK sends no operations over that connection.
+Connections to other nodes are not affected.
+* After 1 second (`sleepWindow`), the SDK sends the next operation as the canary.
+If the canary times out, the circuit stays open for another second.
+Otherwise, the circuit closes and the counts go back to zero.
 
 The properties of a circuit breaker are described below.
 
