@@ -95,6 +95,8 @@ public class SubDocument {
     cas_fail();
     oldDurability();
     newDurability();
+    xattrWrite();
+    xattrRead();
   }
 
   static void getFunc() {
@@ -459,6 +461,23 @@ public class SubDocument {
       System.out.println("newDurability: replication not possible: " + e);
     }
 
+  }
+
+  static void xattrWrite() {
+    // tag::xattr-write[]
+    collection.mutateIn("hotel_1368",
+        List.of(upsert("audit.reviewed_by", "jsmith").xattr().createPath()));
+    // end::xattr-write[]
+  }
+
+  static void xattrRead() {
+    // tag::xattr-read[]
+    LookupInResult result = collection.lookupIn("hotel_1368",
+        List.of(get("audit.reviewed_by").xattr()));
+
+    String reviewer = result.contentAs(0, String.class);
+    System.out.println("Reviewed by: " + reviewer); // jsmith
+    // end::xattr-read[]
   }
 
 }
