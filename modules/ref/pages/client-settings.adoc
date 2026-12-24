@@ -309,12 +309,14 @@ On all other platforms, the OS-configured time is used (and you need to tune it 
 | Default Value          | `1`
 |===
 
-The number of actual endpoints (sockets) to open per node in the cluster against the Key/Value service.
-By default, for every node in the cluster one socket is opened where all traffic is pushed through.
+The number of connections (sockets) to open to the Key/Value service on each node, for each bucket that you open.
+By default, the SDK opens 1 socket per node for each open bucket, and sends all of that bucket's Key/Value traffic through it.
 That way the SDK implicitly benefits from network batching characteristics when the workload increases.
 If you suspect based on profiling and benchmarking that the socket is saturated you can think about slightly increasing it to have more "parallel pipelines".
 This might be especially helpful if you need to push large documents through it.
 The recommendation is keeping it at 1 unless there is other evidence.
+The SDK also opens 1 socket per node to fetch the cluster map, whatever the value of this setting.
+For example, with the default value and 2 open buckets, the SDK opens 3 sockets to each node.
 
 NOTE: xref:concept-docs:durability-replication-failure-considerations.adoc#synchronous-writes[Durable Write] operations with Couchbase Server 6.5 and above require up to 16 kvEndpoints per node, for most efficient operation, unless the environment dictates something a little lower.
 
