@@ -91,6 +91,18 @@ You can combine them with `conjuncts` and `disjuncts` respectively.
 | `geoPolygon(List<Coordinate> coordinates)` | Searches inside the polygon formed by the given location coordinates.
 |====
 
+[#match-operator]
+=== Match Operator
+
+A match query for more than one word finds documents that contain any of the words.
+To find only documents that contain all of them, set the operator to `MatchOperator.AND`.
+The words can be in any order.
+
+[source,java]
+----
+include::devguide:example$java/Search.java[tag=match-operator,indent=0]
+----
+
 == The Search Result
 
 Once the Search query is executed successfully, the server starts sending back the resultant hits.
@@ -206,6 +218,7 @@ The Search Service provides an array of options to customize your query. The fol
 | `scanConsistency(SearchScanConsistency)` | Specifies a different consistency level for the result hits.
 | `consistentWith(MutationState)` | Allows to be consistent with previously performed mutations.
 | `highlight(HighlightStyle, String...)` | Specifies highlighting rules for matched fields.
+| `includeLocations(boolean)` | Includes the location of each match in the result.
 | `sort(Object)` | Allows to provide custom sorting rules.
 | `facets(Map<String, SearchFacet>)` | Allows to fetch facets in addition to the regular hits.
 | `fields(String...)` | Specifies fields to be included.
@@ -248,6 +261,21 @@ The following snippet uses HTML formatting for two fields:
 ----
 include::devguide:example$java/Search.java[tag=highlight,indent=0]
 ----
+
+[#locations]
+=== Locations
+
+To find out where each match is, set `includeLocations(true)`.
+Each row's `locations()` then gives the field, the term, its position, and its start and end offsets in bytes.
+Highlighting returns the locations too, so use this option when you do not need the highlighted fragments.
+
+[source,java]
+----
+include::devguide:example$java/Search.java[tag=locations,indent=0]
+----
+
+TIP: To get locations, the index must include term vectors for the field.
+If you're not getting the results you expect, check the index definition.
 
 === Sort
 
