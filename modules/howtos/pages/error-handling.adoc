@@ -80,9 +80,9 @@ Caused by: java.net.ConnectException: finishConnect(..) failed: Connection refus
 //	... (rest of stack omitted) ...
 ----
 
-Looks like we tried to connect to the server, but the connection got refused. 
-Next step would be to triage the socket issue on the server side, but in this case it's not needed since I just stopped the server for this experiment. 
-Time to start it up again and jump to the next section!
+The log shows that the server refused the connection.
+The next step is to investigate on the server side.
+For example, check that the node is running, and that the client can reach it on the address and port in the log message.
 
 === Request Cancellations
 
