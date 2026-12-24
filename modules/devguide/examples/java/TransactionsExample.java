@@ -598,10 +598,10 @@ public class TransactionsExample {
     static void queryInsert() {
         // tag::queryInsert[]
         cluster.transactions().run((ctx) -> {
-            ctx.query("INSERT INTO `default` VALUES ('doc', {'hello':'world'})");  // <1>
+            ctx.query("INSERT INTO `travel-sample`.inventory.airport VALUES ('doc', {'hello':'world'})");  // <1>
 
             // Performing a 'Read Your Own Write'
-            var st = "SELECT `default`.* FROM `default` WHERE META().id = 'doc'"; // <2>
+            var st = "SELECT airport.* FROM `travel-sample`.inventory.airport WHERE META().id = 'doc'"; // <2>
             var qr = ctx.query(st);
             assert(qr.metaData().metrics().get().resultCount() == 1);
         });
@@ -677,10 +677,10 @@ public class TransactionsExample {
     static void queryRyow() {
         // tag::queryRyow[]
         cluster.transactions().run((ctx) -> {
-            ctx.insert(collection, "doc", JsonObject.create().put("hello", "world")); // <1>
+            ctx.insert(collection, "doc-greeting", JsonObject.create().put("hello", "world")); // <1>
 
             // Performing a 'Read Your Own Write'
-            var st = "SELECT `default`.* FROM `default` WHERE META().id = 'doc'"; // <2>
+            var st = "SELECT airport.* FROM `travel-sample`.inventory.airport WHERE META().id = 'doc-greeting'"; // <2>
             var qr = ctx.query(st);
             assert(qr.metaData().metrics().get().resultCount() == 1);
         });
@@ -690,7 +690,7 @@ public class TransactionsExample {
     static void queryOptions() {
         // tag::queryOptions[]
         cluster.transactions().run((ctx) -> {
-            ctx.query("INSERT INTO `default` VALUES ('doc', {'hello':'world'})",
+            ctx.query("INSERT INTO `travel-sample`.inventory.airport VALUES ('doc', {'hello':'world'})",
                     TransactionQueryOptions.queryOptions().profile(QueryProfile.TIMINGS));
         });
         // end::queryOptions[]
