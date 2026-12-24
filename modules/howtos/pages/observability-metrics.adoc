@@ -85,14 +85,14 @@ The SDK supports plugging in any `OpenTelemetry` metrics consumer instead of usi
 
 To do this, first add this to your Maven, or the equivalent to your build tool of choice:
 
-[source,xml]
+[source,xml,subs="+attributes"]
 ----
 <dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-bom</artifactId>
-            <version>1.17.0</version>
+            <version>{opentelemetry_version}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -102,11 +102,15 @@ To do this, first add this to your Maven, or the equivalent to your build tool o
     <dependency>
         <groupId>com.couchbase.client</groupId>
         <artifactId>metrics-opentelemetry</artifactId>
-        <version>0.4.4</version>
+        <version>{sdk_current_version}</version>
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
         <artifactId>opentelemetry-api</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>io.opentelemetry</groupId>
+        <artifactId>opentelemetry-exporter-otlp</artifactId>
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
@@ -208,12 +212,12 @@ In addition to OpenTelemetry, we also provide a module allowing SDK metrics to b
 
 To do this, first add this to your Maven, or the equivalent to your build tool of choice:
 
-[source,xml]
+[source,xml,subs="+attributes"]
 ----
 <dependency>
     <groupId>com.couchbase.client</groupId>
     <artifactId>metrics-micrometer</artifactId>
-    <version>0.4.4</version>
+    <version>{sdk_current_version}</version>
 </dependency>
 <dependency>
     <groupId>io.prometheus</groupId>
@@ -228,7 +232,7 @@ To do this, first add this to your Maven, or the equivalent to your build tool o
 <dependency>
     <groupId>io.micrometer</groupId>
     <artifactId>micrometer-registry-prometheus</artifactId>
-    <version>1.10.5</version>
+    <version>1.12.9</version>
 </dependency>
 <!-- Gives improved histograms for Micrometer when on classpath -->
 <dependency>
