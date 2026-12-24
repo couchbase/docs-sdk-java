@@ -655,7 +655,7 @@ To retrieve only courses with less than 200 `credit-points` using the Java SDK:
 +
 [source, java]
 ----
-include::devguide:example$java/ArtSchoolRetriever.java[]
+include::devguide:example$java/ArtSchoolRetrieverParameters.java[]
 ----
 +
 . In the `ArtSchoolRetrieverParameters.java` file, replace the `\<<connection-string>>`, `\<<username>>`, and `\<<password>>` placeholders with the connection string, username, and password that you noted when configuring the cluster connection.
