@@ -61,6 +61,9 @@ Once a result returns you can iterate the returned rows and/or accessing the `Qu
 Exception in thread "main" com.couchbase.client.core.error.ParsingFailureException: Parsing of the input failed {"completed":true,"coreId":1,"errors":[{"code":3000,"message":"syntax error - at end of input"}],"idempotent":false,"lastDispatchedFrom":"127.0.0.1:56279","lastDispatchedTo":"127.0.0.1:8093","requestId":3,"requestType":"QueryRequest","service":{"operationId":"eee9b796-bfff-42dc-941d-1a985e019ff8","statement":"select 1=","type":"query"},"timeoutMs":75000,"timings":{"dispatchMicros":14381,"totalMicros":1365348}}
 ----
 
+Other failures throw other exceptions, such as `PlanningFailureException`.
+For what each error means, see xref:ref:error-codes.adoc[].
+
 [NOTE]
 .Open Buckets and Cluster-Level Queries
 ====
