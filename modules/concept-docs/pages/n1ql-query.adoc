@@ -115,6 +115,10 @@ The following options are available:
 
 include::{version-server}@server:learn:page$services-and-indexes/indexes/index-replication.adoc[tag=scan_consistency]
 
+In the Java SDK, set `not_bounded` or `request_plus` with the `scanConsistency()` query option, which takes `QueryScanConsistency.NOT_BOUNDED` or `QueryScanConsistency.REQUEST_PLUS`.
+For `at_plus`, use the `consistentWith()` query option instead, and pass it a `MutationState` made from the results of your writes: `MutationState.from(result.mutationToken().get())`.
+Set either option, not both.
+
 Consider the following snippet:
 
 [source,java]

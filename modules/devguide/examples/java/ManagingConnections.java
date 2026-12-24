@@ -14,14 +14,15 @@
  * limitations under the License.
  */
 
-import com.couchbase.client.core.env.IoConfig;
 import com.couchbase.client.core.env.SecurityConfig;
 import com.couchbase.client.java.*;
 import com.couchbase.client.java.codec.JsonSerializer;
 import com.couchbase.client.java.env.ClusterEnvironment;
 
 import java.nio.file.Paths;
+import java.security.cert.X509Certificate;
 import java.time.Duration;
+import java.util.List;
 
 public class ManagingConnections {
 
@@ -183,16 +184,41 @@ public class ManagingConnections {
       Cluster cluster = Cluster.connect(
               "couchbases://<your-endpoint-or-ip-address>",
               ClusterOptions.clusterOptions("username", "password").environment(env -> {
-                env.securityConfig(SecurityConfig.trustCertificate(Paths.get("/path/to/cluster.cert")));
+                env.securityConfig(security -> security.trustCertificate(Paths.get("/path/to/cluster.cert")));
               })
       );
       // end::tls[]
     }
 
     {
+      String caPem = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----";
+
+      // tag::tls-string[]
+      List<X509Certificate> caCertificates = SecurityConfig.decodeCertificates(List.of(caPem));
+
+      Cluster cluster = Cluster.connect(
+          "couchbases://<your-endpoint-or-ip-address>",
+          ClusterOptions.clusterOptions("username", "password")
+              .environment(env -> env
+                  .securityConfig(security -> security.trustCertificates(caCertificates)))
+      );
+      // end::tls-string[]
+    }
+
+    {
       // tag::dnssrv[]
-      ClusterEnvironment env = ClusterEnvironment.builder().ioConfig(IoConfig.enableDnsSrv(true)).build();
+      Cluster cluster = Cluster.connect("couchbases://example.com", "username", "password");
       // end::dnssrv[]
+    }
+
+    {
+      // tag::dnssrv-off[]
+      Cluster cluster = Cluster.connect(
+          "couchbases://example.com",
+          ClusterOptions.clusterOptions("username", "password")
+              .environment(env -> env.ioConfig(io -> io.enableDnsSrv(false)))
+      );
+      // end::dnssrv-off[]
     }
   }
 }

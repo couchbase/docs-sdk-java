@@ -202,10 +202,18 @@ For example, to insert `"cruel"` as the second element in the array `["Hello", "
 include::devguide:example$java/SubDocument.java[tag=array-insert,indent=0]
 ----
 
-// for your examples, above, CD: “I feel like somewhere in this we should also just a an example path like "my.path[1]" too, just to show how to use the index with a nested path. I don't think it's necessarily clear.”
+Note that the array must already exist, and that the index must be from 0 to the length of the array.
 
-Note that the array must already exist and that the index must be valid (i.e.
-it must not point to an element which is out of bounds).
+== Operations on Array Elements
+
+include::{version-common}@sdk:shared:partial$subdoc-array-elements.adoc[]
+
+For example, to replace the first element of an array:
+
+[source,java]
+----
+include::devguide:example$java/SubDocument.java[tag=array-replace,indent=0]
+----
 
 == Counters and Numeric Fields
 
@@ -421,6 +429,23 @@ DJSON documents with more than 32 nested layers cannot be parsed, atttempting to
 
 
 include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+
+To work with an XATTR, set `.xattr()` on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,java]
+----
+include::devguide:example$java/SubDocument.java[tag=xattr-write,indent=0]
+----
+
+To read the XATTR, set `.xattr()` on the lookup:
+
+.Read an XATTR
+[source,java]
+----
+include::devguide:example$java/SubDocument.java[tag=xattr-read,indent=0]
+----
 
 
 [source,java]

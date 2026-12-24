@@ -26,6 +26,7 @@ import static com.couchbase.client.java.kv.MutateInSpec.decrement;
 import static com.couchbase.client.java.kv.MutateInSpec.increment;
 import static com.couchbase.client.java.kv.MutateInSpec.insert;
 import static com.couchbase.client.java.kv.MutateInSpec.remove;
+import static com.couchbase.client.java.kv.MutateInSpec.replace;
 import static com.couchbase.client.java.kv.MutateInSpec.upsert;
 
 import java.time.Duration;
@@ -87,6 +88,7 @@ public class SubDocument {
     arrayCreate();
     arrayUnique();
     arrayInsertFunc();
+    arrayReplaceFunc();
     counterInc();
     counterDec();
     createPath();
@@ -95,6 +97,8 @@ public class SubDocument {
     cas_fail();
     oldDurability();
     newDurability();
+    xattrWrite();
+    xattrRead();
   }
 
   static void getFunc() {
@@ -302,6 +306,14 @@ public class SubDocument {
 
   }
 
+  static void arrayReplaceFunc() {
+    // tag::array-replace[]
+    collection.mutateIn("hotel_1368",
+        List.of(replace("public_likes[0]", "Mike Rutherford")));
+    // end::array-replace[]
+    System.out.println("arrayReplaceFunc: hotel_1368 public_likes");
+  }
+
   static void counterInc() {
     collection.mutateIn("hotel_1368", List.of(MutateInSpec.upsert("logins", 1)));
     // tag::counter-inc[]
@@ -384,15 +396,18 @@ public class SubDocument {
     // tag::concurrent[]
     Thread thread1 = new Thread() {
       public void run() {
-        collection.mutateIn("hotel_1501",
-            List.of(arrayAppend("foo", List.of(99))));
+        collection.mutateIn("hotel_1368",
+            List.of(arrayAppend("public_likes", List.of("Ann Smith"))));
       }
     };
 
     Thread thread2 = new Thread() {
       public void run() {
-        collection.mutateIn("hotel_1501",
-            List.of(arrayAppend("foo", List.of(101))));
+        JsonObject review = JsonObject.create()
+            .put("author", "Nedra Cronin")
+            .put("content", "Very nice hotel");
+        collection.mutateIn("hotel_1368",
+            List.of(arrayAppend("reviews", List.of(review))));
       }
     };
     thread1.start();
@@ -408,8 +423,8 @@ public class SubDocument {
     } catch (InterruptedException e) {
       e.printStackTrace();
     }
-    GetResult doc = collection.get("hotel_1501");
-    System.out.println("concurrent: hotel_1501 " + doc);
+    GetResult doc = collection.get("hotel_1368");
+    System.out.println("concurrent: hotel_1368 " + doc);
 
   }
 
@@ -459,6 +474,23 @@ public class SubDocument {
       System.out.println("newDurability: replication not possible: " + e);
     }
 
+  }
+
+  static void xattrWrite() {
+    // tag::xattr-write[]
+    collection.mutateIn("hotel_1368",
+        List.of(upsert("audit.reviewed_by", "jsmith").xattr().createPath()));
+    // end::xattr-write[]
+  }
+
+  static void xattrRead() {
+    // tag::xattr-read[]
+    LookupInResult result = collection.lookupIn("hotel_1368",
+        List.of(get("audit.reviewed_by").xattr()));
+
+    String reviewer = result.contentAs(0, String.class);
+    System.out.println("Reviewed by: " + reviewer); // jsmith
+    // end::xattr-read[]
   }
 
 }

@@ -170,6 +170,10 @@ The method can either be one to return the first result returned -- active or re
 which is useful if a node is timing out;
 or to return _all_ of the results, for client code to handle any inconsistency, or to build a consensus answer.
 
+By default, when you read a whole document, both methods request the active copy as well as the replicas.
+If the node with the active copy is unavailable when the SDK sends the request -- because it has failed over, or because of a brief interruption --
+the SDK retries the request, using the latest cluster map, until it gets a response or the operation ends.
+
 
 === Preferred Server Group Replica Reads
 

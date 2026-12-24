@@ -149,6 +149,7 @@ The query service provides an array of options to customize your query. The foll
 | `scanCap(int)` | Specifies a maximum cap on the query scan size.
 | `scanConsistency(QueryScanConsistency)` | Sets a different scan consistency for this query.
 | `serializer(JsonSerializer)` | Allows to use a different serializer for the decoding of the rows.
+| `timeout(Duration)` | Sets how long the SDK waits for this query. The default is the `queryTimeout` client setting.
 |====
 
 == Scan Consistency
@@ -202,6 +203,21 @@ The query engine will ensure that actually no data is mutated when parsing and p
 ----
 include::devguide:example$java/Queries.java[tag=readonly,indent=0]
 ----
+
+=== Timeout
+
+Use the `timeout` option to set how long the SDK waits for a query.
+If you don't set it, the SDK uses the xref:ref:client-settings.adoc#timeout.queryTimeout[Query Timeout] client setting, which is 75 seconds by default.
+
+[source,java]
+----
+include::devguide:example$java/Queries.java[tag=timeout,indent=0]
+----
+
+When the time runs out, the SDK throws a `TimeoutException`.
+If the query is marked as readonly, this is an `UnambiguousTimeoutException`, and no data was changed.
+For any other query it can be an `AmbiguousTimeoutException`, which means the statement might have changed data.
+Check the data before you run the statement again.
 
 === Custom JSON Serializer
 

@@ -35,37 +35,49 @@ A possible report -- in this case for an `emitInterval` of 10 seconds -- looks l
    "meta":{
       "emit_interval_s":10
    },
-   "query":{
-      "127.0.0.1":{
-         "total_count":9411,
-         "percentiles_us":{
-            "50.0":544.767,
-            "90.0":905.215,
-            "99.0":1589.247,
-            "99.9":4095.999,
-            "100.0":100663.295
+   "operations":{
+      "query":{
+         "query":{
+            "total_count":9411,
+            "percentiles_us":{
+               "50.0":544.767,
+               "90.0":905.215,
+               "99.0":1589.247,
+               "99.9":4095.999,
+               "100.0":100663.295
+            }
          }
-      }
-   },
-   "kv":{
-      "127.0.0.1":{
-         "total_count":9414,
-         "percentiles_us":{
-            "50.0":155.647,
-            "90.0":274.431,
-            "99.0":544.767,
-            "99.9":1867.775,
-            "100.0":574619.647
+      },
+      "kv":{
+         "get":{
+            "total_count":9414,
+            "percentiles_us":{
+               "50.0":155.647,
+               "90.0":274.431,
+               "99.0":544.767,
+               "99.9":1867.775,
+               "100.0":574619.647
+            }
+         },
+         "upsert":{
+            "total_count":3127,
+            "percentiles_us":{
+               "50.0":180.223,
+               "90.0":301.055,
+               "99.0":602.111,
+               "99.9":1998.847,
+               "100.0":8912.895
+            }
          }
       }
    }
 }
 ----
 
-Each report contains one object for each service that got used and is further separated on a per-node basis so they can be analyzed in isolation.
+Each report contains an object for each service that got used, and that object contains an object for each operation called on the service.
 
-For each service / host combination, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds. 
-The meta section on top contains information such as the emit interval in seconds so tooling can later calculate numbers like requests per second.
+For each operation, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds.
+The `meta` section contains the emit interval in seconds, so tooling can later calculate numbers like requests per second.
 
 The `LoggingMeter` can be configured on the environment as shown above.
 The following table shows the currently available properties:
@@ -74,8 +86,8 @@ The following table shows the currently available properties:
 [options="header"]
 |====
 | Property       | Default | Description
-| `enabled`   | false | If the `LoggingMeter` should be enabled.
-| `emitInterval` | 600 seconds | The interval where found orphans are emitted.
+| `enabled`   | true | If the `LoggingMeter` should be enabled.
+| `emitInterval` | 600 seconds | The interval between metrics reports.
 |====
 
 
@@ -85,14 +97,14 @@ The SDK supports plugging in any `OpenTelemetry` metrics consumer instead of usi
 
 To do this, first add this to your Maven, or the equivalent to your build tool of choice:
 
-[source,xml]
+[source,xml,subs="+attributes"]
 ----
 <dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-bom</artifactId>
-            <version>1.17.0</version>
+            <version>{opentelemetry_version}</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -102,11 +114,15 @@ To do this, first add this to your Maven, or the equivalent to your build tool o
     <dependency>
         <groupId>com.couchbase.client</groupId>
         <artifactId>metrics-opentelemetry</artifactId>
-        <version>0.4.4</version>
+        <version>{sdk_current_version}</version>
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
         <artifactId>opentelemetry-api</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>io.opentelemetry</groupId>
+        <artifactId>opentelemetry-exporter-otlp</artifactId>
     </dependency>
     <dependency>
         <groupId>io.opentelemetry</groupId>
@@ -208,12 +224,12 @@ In addition to OpenTelemetry, we also provide a module allowing SDK metrics to b
 
 To do this, first add this to your Maven, or the equivalent to your build tool of choice:
 
-[source,xml]
+[source,xml,subs="+attributes"]
 ----
 <dependency>
     <groupId>com.couchbase.client</groupId>
     <artifactId>metrics-micrometer</artifactId>
-    <version>0.4.4</version>
+    <version>{sdk_current_version}</version>
 </dependency>
 <dependency>
     <groupId>io.prometheus</groupId>
@@ -228,7 +244,7 @@ To do this, first add this to your Maven, or the equivalent to your build tool o
 <dependency>
     <groupId>io.micrometer</groupId>
     <artifactId>micrometer-registry-prometheus</artifactId>
-    <version>1.10.5</version>
+    <version>1.12.9</version>
 </dependency>
 <!-- Gives improved histograms for Micrometer when on classpath -->
 <dependency>

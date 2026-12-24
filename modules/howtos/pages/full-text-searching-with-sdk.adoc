@@ -22,6 +22,12 @@ Both are also available at the Scope level.
 
 The former API supports Search queries (`SearchQuery`), while the latter additionally supports the `VectorSearch` added in 7.6.
 
+The examples search an index called `travel-sample-index`.
+
+:search-index: travel-sample-index
+
+include::{version-common}@sdk:shared:partial$search-index-prerequisites.adoc[]
+
 We will perform a Search query here -- see the xref:vector-searching-with-sdk.adoc[Vector Search] docs for examples of Vector and xref:vector-searching-with-sdk.adoc#combining-fts-and-vector-queries[combining Vector and Search queries].
 
 [source,java]
@@ -82,6 +88,7 @@ You can combine them with `conjuncts` and `disjuncts` respectively.
 | `matchNone()` | Matches no documents in the index.
 | `geoBoundingBox(double topLeftLon, double topLeftLat, double bottomRightLon, double bottomRightLat)` | Searches inside the given bounding box coordinates.
 | `geoDistance(double locationLon, double locationLat, String distance)` | Searches inside the distance from the given location coordinate.
+| `geoPolygon(List<Coordinate> coordinates)` | Searches inside the polygon formed by the given location coordinates.
 |====
 
 == The Search Result

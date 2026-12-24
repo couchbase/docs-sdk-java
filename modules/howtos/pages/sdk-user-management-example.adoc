@@ -35,6 +35,19 @@ Using a user created in the SDK to access data:
 include::devguide:example$java/UserManagementExample.java[tag=usermanagement_3,indent=0]
 ----
 
+Users can change their own password with `changePassword`, without an administrator role.
+The user must be a local user, and the cluster must run Couchbase Server Enterprise Edition.
+The new password must meet the cluster's xref:{version-server}@server:learn:security/usernames-and-passwords.adoc#password-strengthd[password policy].
+
+After the change, connect again with the new password.
+The existing `Cluster` object still uses the old password, so its requests start to fail with authentication errors.
+The new password can take a moment to apply to the whole cluster, so retry if the first connection fails to authenticate.
+
+[source,java]
+----
+include::devguide:example$java/UserManagementExample.java[tag=change-password,indent=0]
+----
+
 
 == Further Reading
 

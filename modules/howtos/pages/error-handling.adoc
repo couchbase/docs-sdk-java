@@ -80,9 +80,9 @@ Caused by: java.net.ConnectException: finishConnect(..) failed: Connection refus
 //	... (rest of stack omitted) ...
 ----
 
-Looks like we tried to connect to the server, but the connection got refused. 
-Next step would be to triage the socket issue on the server side, but in this case it's not needed since I just stopped the server for this experiment. 
-Time to start it up again and jump to the next section!
+The log shows that the server refused the connection.
+The next step is to investigate on the server side.
+For example, check that the node is running, and that the client can reach it on the address and port in the log message.
 
 === Request Cancellations
 
@@ -184,6 +184,9 @@ In this case you can catch it explicitly and handle it, while re-throwing all ot
 ----
 include::devguide:example$java/ErrorHandling.java[tag=getcatch,indent=0]
 ----
+
+TIP: If you expect many documents to be missing, use `getOrNull()` to avoid the exception.
+See xref:howtos:kv-operations.adoc#get-or-null[Retrieving documents that might not exist].
 
 Please refer to each individual method (javadoc) for more information about which exceptions are thrown on top of the `TimeoutException` and `RequestCanceledException`.
 

@@ -14,16 +14,20 @@
  * limitations under the License.
  */
 
+// tag::certauth-imports[]
 import com.couchbase.client.core.env.Authenticator;
 import com.couchbase.client.core.env.CertificateAuthenticator;
+// end::certauth-imports[]
 import com.couchbase.client.core.env.PasswordAuthenticator;
 import com.couchbase.client.core.error.InvalidArgumentException;
+// tag::certauth-imports[]
 import com.couchbase.client.java.Cluster;
 
 import java.nio.file.Paths;
-import java.security.KeyStore;
+import java.util.Optional;
 
 import static com.couchbase.client.java.ClusterOptions.clusterOptions;
+// end::certauth-imports[]
 
 public class Auth {
 
@@ -55,13 +59,11 @@ public class Auth {
     {
       try {
         // tag::certauth[]
-        // Replace the following line with code that gets your actual key store.
         // The key store contains the client's certificate and private key.
-        KeyStore keyStore = loadKeyStore();
-
         Authenticator authenticator = CertificateAuthenticator.fromKeyStore(
-            keyStore,
-            "keyStorePassword"
+            Paths.get("/path/to/client-keystore.p12"),
+            "keyStorePassword",
+            Optional.of("PKCS12") // For a Java KeyStore (JKS) file, use "JKS".
         );
 
         Cluster cluster = Cluster.connect(
@@ -82,10 +84,6 @@ public class Auth {
         // example purposes only.
       }
     }
-  }
-
-  private static KeyStore loadKeyStore() {
-    return null;
   }
 
 }

@@ -81,10 +81,12 @@ WARNING: When creating a `Cluster` using a custom `ClusterEnvironment`, *_connec
 == Connection Lifecycle
 
 Most of the high-level classes in the Java SDK are designed to be safe for concurrent use by multiple threads.
-You will get the best performance if you share and reuse instances of `ClusterEnvironment`, `Cluster`, `Bucket`, `Scope`, and `Collection`, all of which are thread-safe.
+You will get the best performance if you share and reuse instances of `ClusterEnvironment` and `Cluster`, which are thread-safe.
 
 We recommend creating a single `Cluster` instance when your application starts up, and sharing this instance throughout your application.
-If you know at startup time which buckets, scopes, and CollectionsExample your application will use, we recommend obtaining them from the `Cluster` at startup time and sharing those instances throughout your application as well.
+You do not need to cache `Bucket`, `Scope`, or `Collection` objects, because the SDK caches them.
+These objects are also thread-safe.
+If you know which buckets your application uses, call `bucket()` for each one at startup, so that the SDK starts connecting to them before the first request.
 
 Before your application stops, gracefully shut down the client by calling the `disconnect()` method of each `Cluster` you created.
 If you created any `ClusterEnvironment` instances, call their `shutdown()` method after disconnecting the associated clusters.
@@ -216,6 +218,14 @@ The next step is to enable encryption and pass it the path to the certificate fi
 include::devguide:example$java/ManagingConnections.java[tag=tls,indent=0]
 ----
 
+If you have the CA certificate as a string instead of a file, decode it and pass the result to `trustCertificates`.
+In this sample, `caPem` is a string that holds the certificate text, including the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+
+[source,java]
+----
+include::devguide:example$java/ManagingConnections.java[tag=tls-string,indent=0]
+----
+
 If you want to verify it's actually working, you can use a tool like [.cmd]`tcpdump`.
 For example, an unencrypted upsert request looks like this (using `sudo tcpdump -i lo0 -A -s 0 port 11210`):
 
@@ -232,6 +242,33 @@ E.....@.@.............+....Z.'yZ..#........
 .%v.....4....m*...A.2I.1.&.*,6+..#..#.5
 ----
 --
+====
+
+
+[#hostname-validation]
+=== Hostname Validation
+
+When you connect with TLS, the SDK checks that the address it connects to matches an address in the server's certificate.
+If the address does not match, the SDK refuses to connect.
+
+During development, use `127.0.0.1` in the connection string instead of `localhost` when you connect to a local single-node cluster.
+
+If you must turn off this check, set the xref:ref:client-settings.adoc#security.enableHostnameVerification[`security.enableHostnameVerification`] client setting to `false`:
+
+[source,java]
+----
+Cluster cluster = Cluster.connect(
+  "couchbases://<your-endpoint-or-ip-address>",
+  ClusterOptions.clusterOptions("username", "password")
+    .environment(env -> env
+      .securityConfig(sec -> sec.enableHostnameVerification(false))));
+----
+
+[WARNING]
+====
+With hostname validation off, the SDK accepts a trusted certificate that was issued for a different host, so it does not detect some attacks.
+Turn it off only if you understand the risk.
+It's almost always better to fix the cause, such as the address in the connection string or the names in the certificate.
 ====
 
 
@@ -321,6 +358,14 @@ INFO: DNS SRV enabled, but less or more than one seed node given.
 Proceeding with normal bootstrap.
 ----
 
+If you do not use DNS SRV records, you can turn off the lookup.
+This also stops the SDK logging a message when it finds no records:
+
+[source,java]
+----
+include::devguide:example$java/ManagingConnections.java[tag=dnssrv-off,indent=0]
+----
+
 
 == Waiting for Bootstrap Completion
 
@@ -343,6 +388,10 @@ include::devguide:example$java/ClusterExample.java[tag=managing_connections_9,in
 
 If you are working at the _Bucket_ level, then the https://docs.couchbase.com/sdk-api/couchbase-java-client/com/couchbase/client/java/Bucket.html#waitUntilReady-java.time.Duration-[Bucket-level `waitUntilReady`] does the same as the Cluster-level version,
 _plus_ it waits for the K-V (data) sockets to be ready.
+
+By default, `waitUntilReady` waits for all available services.
+To wait for the services your application uses, pass them in https://docs.couchbase.com/sdk-api/couchbase-java-client/com/couchbase/client/java/diagnostics/WaitUntilReadyOptions.html[`WaitUntilReadyOptions`], for example `waitUntilReadyOptions().serviceTypes(ServiceType.KV, ServiceType.QUERY)`.
+To wait for `ServiceType.KV`, call `waitUntilReady` on the `Bucket`.
 
 Other timeout issues may occur when using the SDK located geographically separately from the Couchbase Server cluster -- this is xref:project-docs:compatibility#network-requirements[not recommended].
 See the xref:#working-in-the-cloud[Cloud section] below for some suggestions of settings adjustments.
