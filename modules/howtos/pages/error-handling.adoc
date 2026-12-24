@@ -336,7 +336,10 @@ Please also note that at this point in time the `RetryReason` enum is marked as 
 
 | ENDPOINT_NOT_AVAILABLE
 | true
-| At the time of dispatch there was no endpoint available to dispatch to.
+| The SDK had no connection ready to send the operation on.
+An endpoint is a single connection from the SDK to a service on a node.
+The connection might be closed or still opening.
+For the Query, Search, Analytics, and Views services, all the connections that xref:ref:client-settings.adoc#io.maxHttpConnections[`io.maxHttpConnections`] allows might be busy.
 
 | ENDPOINT_CIRCUIT_OPEN
 | true
