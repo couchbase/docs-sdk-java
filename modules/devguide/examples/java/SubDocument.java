@@ -26,6 +26,7 @@ import static com.couchbase.client.java.kv.MutateInSpec.decrement;
 import static com.couchbase.client.java.kv.MutateInSpec.increment;
 import static com.couchbase.client.java.kv.MutateInSpec.insert;
 import static com.couchbase.client.java.kv.MutateInSpec.remove;
+import static com.couchbase.client.java.kv.MutateInSpec.replace;
 import static com.couchbase.client.java.kv.MutateInSpec.upsert;
 
 import java.time.Duration;
@@ -87,6 +88,7 @@ public class SubDocument {
     arrayCreate();
     arrayUnique();
     arrayInsertFunc();
+    arrayReplaceFunc();
     counterInc();
     counterDec();
     createPath();
@@ -302,6 +304,14 @@ public class SubDocument {
     // end::array-insert[]
     System.out.println("arrayInsertFunc: hotel_1501 foo " + result);
 
+  }
+
+  static void arrayReplaceFunc() {
+    // tag::array-replace[]
+    collection.mutateIn("hotel_1368",
+        List.of(replace("public_likes[0]", "Mike Rutherford")));
+    // end::array-replace[]
+    System.out.println("arrayReplaceFunc: hotel_1368 public_likes");
   }
 
   static void counterInc() {
