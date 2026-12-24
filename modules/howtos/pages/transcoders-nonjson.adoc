@@ -58,6 +58,35 @@ This table summarizes that information, and this more concise form will be used 
 |===
 
 
+[#choosing-which-fields-to-store]
+=== Choosing Which Fields to Store
+
+To store some fields of an object and leave out the rest, add the https://github.com/FasterXML/jackson[Jackson] annotation `@JsonIgnore` to each field to leave out.
+
+For the SDK to apply Jackson annotations, add `com.fasterxml.jackson.core:jackson-databind` to your application's classpath, as described in <<using-custom-jackson>>.
+Without it, the default serializer stores the annotated fields too.
+
+This class stores `username` and `email`, and leaves out `sessionId`:
+
+[source,java]
+----
+include::devguide:example$java/Transcoding.java[tag=stored-fields-class,indent=0]
+----
+
+Write the object as usual:
+
+[source,java]
+----
+include::devguide:example$java/Transcoding.java[tag=stored-fields,indent=0]
+----
+
+To use another JSON library, mark the fields in the way that the library supports, and write the object with a <<creating-a-custom-serializer,custom serializer>>.
+
+When you replace a document, the new JSON becomes the whole document, so any field that you leave out is removed.
+To read or change some fields of a stored document, use xref:howtos:subdocument-operations.adoc[Sub-Document operations].
+
+
+[#using-custom-jackson]
 == Using Custom Jackson
 
 As described above, the default serializer (`DefaultJsonSerializer`) uses Jackson for serializing objects.
@@ -211,6 +240,7 @@ include::devguide:example$java/Transcoding.java[tag=binary,indent=0]
 
 More advanced transcoding needs can be accomplished if the application implements their own transcoders and serializers.
 
+[#creating-a-custom-serializer]
 === Creating a Custom Serializer
 
 We saw above one example of using Google Gson with the `RawJsonTranscoder`, but it requires the application to explicitly serialize and deserialize objects each time.  
