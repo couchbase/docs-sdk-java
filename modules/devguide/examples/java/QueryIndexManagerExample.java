@@ -16,20 +16,20 @@ import java.time.Duration;
 import java.util.Arrays;
 import com.couchbase.client.core.error.IndexExistsException;
 import com.couchbase.client.java.Cluster;
-import com.couchbase.client.java.manager.query.BuildQueryIndexOptions;
+import com.couchbase.client.java.Collection;
+import com.couchbase.client.java.manager.query.CollectionQueryIndexManager;
 import com.couchbase.client.java.manager.query.CreatePrimaryQueryIndexOptions;
 import com.couchbase.client.java.manager.query.CreateQueryIndexOptions;
-import com.couchbase.client.java.manager.query.DropPrimaryQueryIndexOptions;
-import com.couchbase.client.java.manager.query.DropQueryIndexOptions;
-import com.couchbase.client.java.manager.query.QueryIndexManager;
-import com.couchbase.client.java.manager.query.WatchQueryIndexesOptions;
 
 public class QueryIndexManagerExample {
 
 	public static void main(String... args) {
 		// tag::creating-index-mgr[]
 		Cluster cluster = Cluster.connect("localhost", "Administrator", "password");
-		QueryIndexManager queryIndexMgr = cluster.queryIndexes();
+		Collection collection = cluster.bucket("travel-sample")
+				.scope("tenant_agent_01")
+				.collection("users");
+		CollectionQueryIndexManager queryIndexMgr = collection.queryIndexes();
 		// end::creating-index-mgr[]
 
 		{
@@ -37,13 +37,11 @@ public class QueryIndexManagerExample {
 
 			// tag::primary[]
 			CreatePrimaryQueryIndexOptions opts = CreatePrimaryQueryIndexOptions.createPrimaryQueryIndexOptions()
-					.scopeName("tenant_agent_01")
-					.collectionName("users")
 					// Set this if you wish to use a custom name
 					// .indexName("custom_name") 
 					.ignoreIfExists(true);
 
-			queryIndexMgr.createPrimaryIndex("travel-sample", opts);
+			queryIndexMgr.createPrimaryIndex(opts);
 			// end::primary[]
 		}
 
@@ -52,12 +50,7 @@ public class QueryIndexManagerExample {
 
 			// tag::secondary[]
 			try {
-				CreateQueryIndexOptions opts = CreateQueryIndexOptions.createQueryIndexOptions()
-						.scopeName("tenant_agent_01")
-						.collectionName("users");
-
-				queryIndexMgr.createIndex("travel-sample", "tenant_agent_01_users_email",
-						Arrays.asList("preferred_email"), opts);
+				queryIndexMgr.createIndex("tenant_agent_01_users_email", Arrays.asList("preferred_email"));
 			} catch (IndexExistsException e) {
 				System.out.println("Index already exists");
 			}
@@ -71,27 +64,16 @@ public class QueryIndexManagerExample {
 			try {
 				// Create a deferred index
 				CreateQueryIndexOptions createOpts = CreateQueryIndexOptions.createQueryIndexOptions()
-						.scopeName("tenant_agent_01")
-						.collectionName("users")
 						.deferred(true);
 
-				queryIndexMgr.createIndex("travel-sample", "tenant_agent_01_users_phone",
+				queryIndexMgr.createIndex("tenant_agent_01_users_phone",
 						Arrays.asList("preferred_phone"), createOpts);
 
 				// Build any deferred indexes within `travel-sample`.tenant_agent_01.users
-				BuildQueryIndexOptions deferredOpts = BuildQueryIndexOptions.buildDeferredQueryIndexesOptions()
-						.scopeName("tenant_agent_01")
-						.collectionName("users");
-
-				queryIndexMgr.buildDeferredIndexes("travel-sample", deferredOpts);
+				queryIndexMgr.buildDeferredIndexes();
 
 				// Wait for indexes to come online
-				WatchQueryIndexesOptions watchOpts = WatchQueryIndexesOptions.watchQueryIndexesOptions()
-						.scopeName("tenant_agent_01")
-						.collectionName("users");
-
-				queryIndexMgr.watchIndexes("travel-sample", Arrays.asList("tenant_agent_01_users_phone"), 
-						Duration.ofSeconds(60), watchOpts);
+				queryIndexMgr.watchIndexes(Arrays.asList("tenant_agent_01_users_phone"), Duration.ofSeconds(60));
 
 			} catch (IndexExistsException e) {
 				System.out.println("Index already exists");
@@ -103,18 +85,11 @@ public class QueryIndexManagerExample {
 			System.out.println("[drop-primary-or-secondary-index]");
 
 			// tag::drop-primary-or-secondary-index[]
-			DropPrimaryQueryIndexOptions primaryIndexOpts = DropPrimaryQueryIndexOptions.dropPrimaryQueryIndexOptions()
-					.scopeName("tenant_agent_01")
-					.collectionName("users");	
-
-			queryIndexMgr.dropPrimaryIndex("travel-sample", primaryIndexOpts);
+			// Drop a primary index
+			queryIndexMgr.dropPrimaryIndex();
 
 			// Drop a secondary index
-			DropQueryIndexOptions indexOpts = DropQueryIndexOptions.dropQueryIndexOptions()
-					.scopeName("tenant_agent_01")
-					.collectionName("users");	
-
-			queryIndexMgr.dropIndex("travel-sample", "tenant_agent_01_users_email", indexOpts);
+			queryIndexMgr.dropIndex("tenant_agent_01_users_email");
 			// end::drop-primary-or-secondary-index[]
 		}
 	}
