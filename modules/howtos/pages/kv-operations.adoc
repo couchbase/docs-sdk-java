@@ -272,37 +272,18 @@ include::devguide:example$java/KvOperations.java[tag=expiry-touch,indent=0]
 
 == Atomic Counters
 
-The value of a document can be increased or decreased atomically using `collecion.binary().increment()` and `collection.binary().decrement()`.
+The value of a document can be increased or decreased atomically using `collection.binary().increment()` and `collection.binary().decrement()`.
 
-////
-.Increment
-[source,csharp]
+[source,java]
 ----
-include::example$KvOperations.cs[tag=binaryincrement,indent=0]
+include::devguide:example$java/KvOperations.java[tag=counters,indent=0]
 ----
 
-.Increment (with options)
-[source,csharp]
-----
-include::example$KvOperations.cs[tag=binaryincrementwithoptions,indent=0]
-----
-
-.Decrement
-[source,csharp]
-----
-include::example$KvOperations.cs[tag=binarydecrement,indent=0]
-----
-
-.Decrement (with options)
-[source,csharp]
-----
-include::example$KvOperations.cs[tag=binarydecrementwithoptions,indent=0]
-----
-////
+If the document does not exist and you do not set an initial value with `initial()`, the operation throws `DocumentNotFoundException`.
 
 NOTE: Increment & Decrement are considered part of the "binary" API and as such may still be subject to change
 
-See the https://docs.couchbase.com/sdk-api/couchbase-java-client/com/couchbase/client/java/kv/Increment.html[API Reference] for full details.
+See the https://docs.couchbase.com/sdk-api/couchbase-java-client/com/couchbase/client/java/BinaryCollection.html[API Reference] for full details.
 
 TIP: Setting the document expiry time only works when a document is created, and it is not possible to update the expiry time of an existing counter document with the Increment method -- to do this during an increment, use with the `Touch()` method.
 

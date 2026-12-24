@@ -15,7 +15,9 @@
  */
 
 // tag::imports[]
+import static com.couchbase.client.java.kv.DecrementOptions.decrementOptions;
 import static com.couchbase.client.java.kv.GetOptions.getOptions;
+import static com.couchbase.client.java.kv.IncrementOptions.incrementOptions;
 import static com.couchbase.client.java.kv.InsertOptions.insertOptions;
 import static com.couchbase.client.java.kv.ReplaceOptions.replaceOptions;
 import static com.couchbase.client.java.kv.UpsertOptions.upsertOptions;
@@ -40,6 +42,7 @@ import com.couchbase.client.java.Collection;
 import com.couchbase.client.java.ReactiveCollection;
 import com.couchbase.client.java.Scope;
 import com.couchbase.client.java.json.JsonObject;
+import com.couchbase.client.java.kv.CounterResult;
 import com.couchbase.client.java.kv.GetResult;
 import com.couchbase.client.java.kv.MutationResult;
 import com.couchbase.client.java.kv.PersistTo;
@@ -247,6 +250,28 @@ public class KvOperations {
       // end::expiry-touch[]
 
       System.out.println("cas value: " + result.cas());
+    }
+
+    {
+      System.out.println("\nExample: [counters]");
+      // tag::counters[]
+      // Create the counter with a value of 1, or add 1 if it already exists.
+      CounterResult result = collection.binary().increment(
+          "counter-doc", incrementOptions().initial(1));
+
+      // Add 10.
+      collection.binary().increment("counter-doc", incrementOptions().delta(10));
+
+      // Subtract 1.
+      collection.binary().decrement("counter-doc");
+
+      // Subtract 5, and read the new value.
+      long value = collection.binary()
+          .decrement("counter-doc", decrementOptions().delta(5))
+          .content();
+      // end::counters[]
+
+      System.out.println("first value: " + result.content() + ", last value: " + value);
     }
 
     {

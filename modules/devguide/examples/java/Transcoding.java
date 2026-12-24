@@ -38,9 +38,11 @@ import com.couchbase.client.java.codec.RawStringTranscoder;
 import com.couchbase.client.java.codec.Transcoder;
 import com.couchbase.client.java.codec.TypeRef;
 import com.couchbase.client.java.env.ClusterEnvironment;
+import com.couchbase.client.java.json.JsonObject;
 import com.couchbase.client.java.kv.GetOptions;
 import com.couchbase.client.java.kv.GetResult;
 import com.couchbase.client.java.kv.UpsertOptions;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.google.gson.Gson;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -154,6 +156,16 @@ class User {
     }
 }
 
+// tag::stored-fields-class[]
+class Account {
+    public String username;
+    public String email;
+
+    @JsonIgnore
+    public String sessionId;
+}
+// end::stored-fields-class[]
+
 public class Transcoding {
     private static Collection collection;
 
@@ -164,6 +176,23 @@ public class Transcoding {
         bucket.waitUntilReady(Duration.ofSeconds(30));
         Scope scope = bucket.scope("tenant_agent_00");
         collection = scope.collection("users");
+    }
+
+    @Test
+    void storedFields() {
+        // tag::stored-fields[]
+        Account account = new Account();
+        account.username = "jsmith";
+        account.email = "jsmith@example.com";
+        account.sessionId = "a1b2c3";
+
+        collection.upsert("account-jsmith", account);
+
+        // Stored document: {"username":"jsmith","email":"jsmith@example.com"}
+        // end::stored-fields[]
+
+        JsonObject stored = collection.get("account-jsmith").contentAsObject();
+        assertEquals(JsonObject.create().put("username", "jsmith").put("email", "jsmith@example.com"), stored);
     }
 
     @Test

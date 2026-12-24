@@ -230,9 +230,11 @@ include::devguide:example$java/ClientSettingsExample.java[tag=client_settings_6,
 Gets the bootstrap node list from a DNS SRV record.
 See the xref:howtos:managing-connections.adoc#using-dns-srv-records[Connection Management] section for more information on how to use it properly.
 
-[[io.mutationTokensEnabled]]
+[[io.enableMutationTokens]]
 ==== Mutation Tokens Enabled
 
+[[io.mutationTokensEnabled]]
+--
 [%autowidth]
 |===
 | Connection String      | `io.enableMutationTokens`
@@ -240,6 +242,7 @@ See the xref:howtos:managing-connections.adoc#using-dns-srv-records[Connection M
 | Builder                | `env.ioConfig(it \-> it.enableMutationTokens(boolean))`
 | Default Value          | `true`
 |===
+--
 
 Mutation tokens allow enhanced durability requirements as well as advanced {sqlpp_url}[{sqlpp} (formerly N1QL)] querying capabilities.
 Set this to `false` if you do not require these features and wish to avoid the associated overhead.
@@ -427,6 +430,7 @@ Otherwise, the circuit closes and the counts go back to zero.
 
 The properties of a circuit breaker are described below.
 
+[[io.kvCircuitBreaker.enabled]]
 enabled::
 Default: `false`
 +
@@ -434,22 +438,26 @@ Enables or disables this circuit breaker.
 +
 If this property is set to false, then the circuit breaker is not used and all other properties are ignored.
 
+[[io.kvCircuitBreaker.volumeThreshold]]
 volumeThreshold::
 Default: `20`
 +
 The volume threshold defines how many operations must be in the window before the threshold percentage can be meaningfully calculated.
 
+[[io.kvCircuitBreaker.errorThresholdPercentage]]
 errorThresholdPercentage::
 Default: `50`
 +
 The percentage of operations in a window that may fail before the circuit is opened.
 The value is an integer in the range [0,100].
 
+[[io.kvCircuitBreaker.sleepWindow]]
 sleepWindow::
 Default: `5s`
 +
 The delay between when the circuit opens and when the canary is tried.
 
+[[io.kvCircuitBreaker.rollingWindow]]
 rollingWindow::
 Default: `1m`
 +
