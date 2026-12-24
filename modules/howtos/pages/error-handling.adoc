@@ -101,6 +101,31 @@ Most of the time the logs need to be inspected after the fact to figure out what
 
 To aid with debugging after the fact, the `RequestCanceledException` also contains an `ErrorContext`, very similar to what has been discussed in the timeout section above.
 
+[#no-more-retries]
+==== NO_MORE_RETRIES
+
+A `RequestCanceledException` with the reason `NO_MORE_RETRIES` means that the SDK stopped trying the request, because the `RetryStrategy` did not allow another attempt.
+The `RetryReason` in parentheses is the problem that stopped the request.
+This example is shortened:
+
+[source]
+----
+com.couchbase.client.core.error.RequestCanceledException: UpsertRequest, Reason: NO_MORE_RETRIES (CHANNEL_CLOSED_WHILE_IN_FLIGHT) {"cancelled":true, ... "idempotent":false, ... "lastDispatchedTo":"10.0.0.1:11210","reason":"NO_MORE_RETRIES (CHANNEL_CLOSED_WHILE_IN_FLIGHT)", ... "retried":0, ... "timeoutMs":2500, ... }
+----
+
+What to do depends on the `RetryReason`:
+
+* `CHANNEL_CLOSED_WHILE_IN_FLIGHT`: The connection closed before the whole response arrived.
+With the default `BestEffortRetryStrategy`, this is the reason you see, usually for a request that the SDK does not treat as idempotent, such as an `upsert` or a query.
+** The server might have carried out the operation, so check the result before you repeat it.
+** To find out why the connection closed, check the SDK logs, the network, and the node in `lastDispatchedTo`.
+** If a query only reads data, set `readonly(true)` in its `QueryOptions`.
+The SDK can then retry the query if the connection closes before the response starts.
+* Any other reason: A custom or fail-fast `RetryStrategy` chose not to retry the request.
+Look up the reason in the <<retryreasons,RetryReasons>> table, then fix that problem, or change the strategy to retry the request.
+
+In your code, `reason().identifier()` on the exception returns `NO_MORE_RETRIES`, and `reason().innerReason()` returns the `RetryReason`.
+
 === Idempotent vs. Non-Idempotent Requests
 
 Operations flowing through the SDK are either idempotent or non-idempotent. 
@@ -314,6 +339,7 @@ If in doubt, check the implementation of the `BestEffortRetryStrategy` for guida
 
 == Reference
 
+[#retryreasons]
 === RetryReasons
 
 The following table describes the *user visible* `RetryReasons` and indicate when they might occur.
@@ -450,7 +476,7 @@ Please note that we do not provide any stability guarantees on the names and val
 | Set to true if the operation is cancelled, why see `reason`
 
 | reason
-| If the request is cancelled, contains the `CancellationReason`
+| If the request is cancelled, contains the `CancellationReason`, such as <<no-more-retries,`NO_MORE_RETRIES`>>
 
 | clientContext
 | Contains the clientContext set by the user in the request options.
