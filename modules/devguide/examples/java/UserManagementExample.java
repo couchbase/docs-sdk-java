@@ -45,6 +45,7 @@ public class UserManagementExample {
   String bucketName = "travel-sample";
   String testUsername = "cbtestuser";
   String testPassword = "cbtestpassword";
+  String newPassword = "cbtestnewpassword";
 
   private void init() {
     ClusterEnvironment environment = ClusterEnvironment.builder().build();
@@ -123,6 +124,19 @@ public class UserManagementExample {
     }
   }
 
+  public void changePassword() throws Exception {
+    // tag::change-password[]
+    Cluster userCluster = Cluster.connect(connectionString, testUsername, testPassword);
+
+    userCluster.users().changePassword(newPassword);
+    userCluster.disconnect();
+
+    // Connect again with the new password.
+    userCluster = Cluster.connect(connectionString, testUsername, newPassword);
+    // end::change-password[]
+    userCluster.disconnect();
+  }
+
   public void usermanagement_4() throws Exception {
     System.out.println("Removing user " + testUsername);
     // tag::usermanagement_4[]
@@ -137,6 +151,7 @@ public class UserManagementExample {
     obj.usermanagement_1();
     obj.usermanagement_2();
     obj.usermanagement_3();
+    obj.changePassword();
     obj.usermanagement_4();
     System.out.println("Done.");
   }
