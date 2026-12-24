@@ -384,15 +384,18 @@ public class SubDocument {
     // tag::concurrent[]
     Thread thread1 = new Thread() {
       public void run() {
-        collection.mutateIn("hotel_1501",
-            List.of(arrayAppend("foo", List.of(99))));
+        collection.mutateIn("hotel_1368",
+            List.of(arrayAppend("public_likes", List.of("Ann Smith"))));
       }
     };
 
     Thread thread2 = new Thread() {
       public void run() {
-        collection.mutateIn("hotel_1501",
-            List.of(arrayAppend("foo", List.of(101))));
+        JsonObject review = JsonObject.create()
+            .put("author", "Nedra Cronin")
+            .put("content", "Very nice hotel");
+        collection.mutateIn("hotel_1368",
+            List.of(arrayAppend("reviews", List.of(review))));
       }
     };
     thread1.start();
@@ -408,8 +411,8 @@ public class SubDocument {
     } catch (InterruptedException e) {
       e.printStackTrace();
     }
-    GetResult doc = collection.get("hotel_1501");
-    System.out.println("concurrent: hotel_1501 " + doc);
+    GetResult doc = collection.get("hotel_1368");
+    System.out.println("concurrent: hotel_1368 " + doc);
 
   }
 
