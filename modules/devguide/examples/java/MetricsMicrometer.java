@@ -22,14 +22,23 @@ public class MetricsMicrometer {
         // tag::metrics-micrometer-prometheus[]
         PrometheusMeterRegistry prometheusRegistry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
 
-        // Micrometer won't create a histogram by default, configure that.
+        // Micrometer won't create a histogram by default, so set the bucket boundaries for the SDK's operation durations.
+        // The durations are in nanoseconds.
         prometheusRegistry.config().meterFilter(
                 new MeterFilter() {
                     @Override
                     public DistributionStatisticConfig configure(Meter.Id id, DistributionStatisticConfig config) {
-                        if (id.getType() == Meter.Type.DISTRIBUTION_SUMMARY) {
+                        if (id.getName().equals("db.couchbase.operations")) {
                             return DistributionStatisticConfig.builder()
-                                    .percentilesHistogram(true)
+                                    .serviceLevelObjectives(
+                                            100000.0,       // 100 microseconds
+                                            250000.0,
+                                            500000.0,
+                                            1000000.0,      // 1 millisecond
+                                            10000000.0,
+                                            100000000.0,
+                                            1000000000.0,   // 1 second
+                                            10000000000.0)
                                     .build()
                                     .merge(config);
                         }

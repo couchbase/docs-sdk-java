@@ -258,7 +258,11 @@ You can now create a Micrometer registry and pass it into the SDK.
 Here we're using a Prometheus Micrometer registry, and setting up an HTTP server inside the application that will run on port 10000 and which Prometheus can scrape.
 
 But Micrometer of course, like OpenTelemetry, can support many more metrics backends than Prometheus.
-See the Micrometer documentation for details.
+See the https://docs.micrometer.io/micrometer/reference/[Micrometer documentation^] for details.
+
+The example also sets the histogram buckets for the `db.couchbase.operations` metric.
+The SDK records operation durations in nanoseconds, so the bucket boundaries are in nanoseconds too.
+Choose boundaries that match the latencies you expect, and see https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html[Histograms and Percentiles^] in the Micrometer documentation for the other options.
 
 [source,java]
 ----
@@ -295,7 +299,7 @@ This will not work on all Docker deployments -- see the Docker documentation for
 
 Now run the application.
 
-All being well, Prometheus (the UI is available on http://localhost:9090) should allow querying for `db_couchbase_operations_buckets`.
+All being well, Prometheus (the UI is available on http://localhost:9090) should allow querying for `db_couchbase_operations_bucket`.
 (Though a real deployment will generally use another tool, such as Grafana, for visualization.)
 
 If this fails, check http://localhost:9090/api/v1/targets to see if Prometheus is unable to contact the application.
