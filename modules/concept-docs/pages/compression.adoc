@@ -14,7 +14,8 @@ Documents may already be stored compressed with Snappy on the server.
 New documents may be passed from client applications to the server in compressed form, saving around 40% in bandwidth (depending on the document content and size), and also transmission time.
 These operations take place automatically, after the SDK negotiates the capability with the server, and do not require any changes on the client side.
 
-For SDKs with Snappy compression enabled, documents will be automatically compressed if the xref:{version-server}@server:learn:buckets-memory-and-storage/compression.adoc#compression-modes[Couchbase Server] is not set to `Off` for Compression see xref:#minimum-size[see below].
+For SDKs with Snappy compression enabled, documents that meet the xref:#minimum-size[minimum size] and compression ratio are compressed automatically.
+The bucket's xref:{version-server}@server:learn:buckets-memory-and-storage/compression.adoc#compression-modes[compression mode] sets how Couchbase Server stores and returns them.
 Instructions to disable compression can be found at xref:#threshold[the bottom of the page].
 
 == Limits
@@ -43,12 +44,12 @@ The three modes in which compression can be used, "off", "passive" and "active",
 | | *OFF* | *PASSIVE* | *ACTIVE*
 
 | Negotiating SNAPPY
-| ignore
+| acknowledge
 | acknowledge
 | acknowledge
 
 | Sending compressed data when SNAPPY feature *enabled*
-| -
+| accept, and store uncompressed in memory
 | accept
 | accept
 
@@ -56,6 +57,11 @@ The three modes in which compression can be used, "off", "passive" and "active",
 | reject as invalid
 | reject as invalid
 | reject as invalid
+
+| Sending uncompressed data
+| accept, and store uncompressed in memory
+| accept, and store uncompressed in memory
+| accept, and might compress in the background
 
 | Receiving data which were previously compressed on the server
 | server inflates and sends plain data
