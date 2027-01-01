@@ -44,7 +44,7 @@ Configuration used to be performed when creating the `Transactions` object, and 
 ----
 var transactions =
   Transactions.create(cluster,
-    TransactionConfigBuilder.
+    TransactionConfigBuilder.create()
       .durabilityLevel(TransactionDurabilityLevel.MAJORITY)
       .metadataCollection(collection));
 ----
