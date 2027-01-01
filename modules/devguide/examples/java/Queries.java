@@ -112,6 +112,15 @@ public class Queries {
     }
 
     {
+      System.out.println("\nExample: [use-replica]");
+      // tag::use-replica[]
+      QueryResult result = cluster.query(
+          "select * from `travel-sample`.inventory.airline where country = 'France'",
+          queryOptions().useReplica(true));
+      // end::use-replica[]
+    }
+
+    {
       System.out.println("\nExample: [printmetrics]");
       // tag::printmetrics[]
       QueryResult result = cluster.query("select 1=1", queryOptions().metrics(true));
