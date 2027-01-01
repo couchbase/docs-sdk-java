@@ -11,7 +11,7 @@
 include::{version-common}@sdk:shared:partial$relnotes.adoc[tag=intro]
 
 
-=== Installation
+== Installation
 
 include::{version-common}@sdk:shared:partial$relnotes.adoc[tag=installation-moved]
 
