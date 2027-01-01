@@ -63,7 +63,8 @@ public class ClientSettingsExample {
 
               // Don't call env.build()! The SDK takes care of that.
             })
-    );    // end::client_settings_1[]
+    );
+    // end::client_settings_1[]
   }
 
   public void client_settings_2() throws Exception {
