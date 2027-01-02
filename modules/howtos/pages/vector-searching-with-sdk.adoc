@@ -141,11 +141,13 @@ If no prefilter is specified, the server executes the vector query on all indexe
 
 [source,java]
 ----
-  .setOptions(VectorQueryOptions.newBuilder()
-                    .setNumCandidates(numCandidates)
-                        .setPrefilter(SearchQuery.newBuilder()
-                                .setMatch(MatchQuery.newBuilder()
-                                        .setMatch("primary").setField("color_wheel_pos"))))
+SearchRequest request = SearchRequest.create(
+    VectorSearch.create(
+        VectorQuery.create("vector_field", vectorQuery)
+            .numCandidates(numCandidates)
+            .prefilter(SearchQuery.match("primary").field("color_wheel_pos"))));
+
+SearchResult result = scope.search("vector-index", request);
 ----
 
 Note that `numCandidates` sets how many similar vectors are returned. 
@@ -157,9 +159,13 @@ from a simple match, as above, to a string query:
 
 [source,java]
 ----
-  .setPrefilter(SearchQuery.newBuilder()
-                        .setQueryString(QueryStringQuery.newBuilder()
-                                .setQuery("+description:sea -color_hex:fff5ee")))
+SearchRequest request = SearchRequest.create(
+    VectorSearch.create(
+        VectorQuery.create("vector_field", vectorQuery)
+            .numCandidates(numCandidates)
+            .prefilter(SearchQuery.queryString("+description:sea -color_hex:fff5ee"))));
+
+SearchResult result = scope.search("vector-index", request);
 ----
 
 See the link:++https://docs.couchbase.com/sdk-api/couchbase-java-client/com/couchbase/client/java/search/vector/VectorQuery.html#prefilter(com.couchbase.client.java.search.SearchQuery)++[API reference].
