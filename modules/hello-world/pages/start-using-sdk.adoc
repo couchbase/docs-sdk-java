@@ -175,9 +175,9 @@ currently only compatible with recent versions of xref:operator:ROOT:concept-clo
 Cluster cluster = Cluster.connect(
   "couchbase2://10.12.14.16",
   ClusterOptions
-    .create(username, password)
+    .clusterOptions(username, password)
     .environment(env)
-)
+);
 ----
 
 Read more on the xref:howtos:managing-connections.adoc#cloud-native-gateway[Connections] page.
