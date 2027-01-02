@@ -22,7 +22,7 @@ Add a key to the map.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_1,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_1,indent=0]
 ----
 
 | [.api]`mapRemove`
@@ -31,7 +31,7 @@ Remove a key from a map.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_2,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_2,indent=0]
 ----
 
 | [.api]`mapGet`
@@ -40,7 +40,7 @@ Get an item from a map.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_3,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_3,indent=0]
 ----
 
 If the key is not found, a [.api]`PathNotFoundException` is raised.
@@ -51,7 +51,7 @@ Add an item to the _end_ of a list.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_4,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_4,indent=0]
 ----
 
 | [.api]`listPrepend`
@@ -60,7 +60,7 @@ Add an item to the _beginning_ of a list.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_5,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_5,indent=0]
 ----
 
 | [.api]`listRemove`
@@ -69,7 +69,7 @@ Remove a value from a list.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_6,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_6,indent=0]
 ----
 
 | [.api]`listSet`
@@ -78,7 +78,7 @@ Set an element at a specific index in the list.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_7,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_7,indent=0]
 ----
 
 | [.api]`listGet`
@@ -87,7 +87,7 @@ Get an item from a list by its index.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_8,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_8,indent=0]
 ----
 
 If the index is out of range, a [.api]`PathNotFoundException` will be thrown.
@@ -99,7 +99,7 @@ Add an item to a set, if the item does not yet exist in the set.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_9,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_9,indent=0]
 ----
 
 Note that a _set_ is just a list.
@@ -107,7 +107,7 @@ You can retrieve the entire set by simply using a full-document [.api]`get` oper
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_10,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_10,indent=0]
 ----
 
 NOTE: Currently, you can only store primitive values in sets, such as strings, ints, and booleans.
@@ -118,7 +118,7 @@ Check if a value exists in the set.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_11,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_11,indent=0]
 ----
 
 | [.api]`setRemove`
@@ -130,7 +130,7 @@ If the item did not exist beforehand, `null` is returned.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_12,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_12,indent=0]
 ----
 
 | [.api]`queuePush`
@@ -139,7 +139,7 @@ Add an item to the beginning of the queue.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_13,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_13,indent=0]
 ----
 
 Note that a queue is just a list.
@@ -151,7 +151,7 @@ Remove an item from the end of the queue and return it.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_14,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_14,indent=0]
 ----
 
 If the queue is empty, then [.api]`null` is returned.
@@ -164,7 +164,7 @@ For lists, queues, and sets, this is the number of elements in the structure.
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_15,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_15,indent=0]
 ----
 |===
 
@@ -208,7 +208,7 @@ Example usage:
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_16,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_16,indent=0]
 ----
 
 == CouchbaseArrayList
@@ -220,7 +220,7 @@ Example usage:
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_17,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_17,indent=0]
 ----
 
 == CouchbaseArraySet
@@ -232,7 +232,7 @@ Example usage:
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_18,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_18,indent=0]
 ----
 
 == CouchbaseQueue
@@ -244,6 +244,6 @@ Example usage:
 
 [source,java]
 ----
-include::example$DataStructuresExample.java[tag=data_structures_19,indent=0]
+include::devguide:example$java/DataStructuresExample.java[tag=data_structures_19,indent=0]
 ----
 
